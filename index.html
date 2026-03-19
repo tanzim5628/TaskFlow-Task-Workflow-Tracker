@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>TaskFlow — Tanzim Akash</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f3f4f9;--bg2:#eaecf5;--sur:#fff;--sur2:#f8f9fe;
+  --bdr:#e2e5f2;--bdr2:#c9ceea;
+  --p:#4f46e5;--plt:#ede9fe;--pdk:#3730a3;
+  --sky:#0ea5e9;--sklt:#e0f2fe;
+  --em:#059669;--emlt:#d1fae5;
+  --am:#d97706;--amlt:#fef3c7;
+  --ro:#e11d48;--rolt:#ffe4e6;
+  --vi:#7c3aed;--vilt:#f5f3ff;
+  --tx:#1a1d2e;--tx2:#52576f;--tx3:#9da3be;
+  --sb:264px;--rad:14px;
+  --sh:0 4px 20px rgba(79,70,229,.08);
+  --shm:0 8px 32px rgba(79,70,229,.13);
+  --shl:0 20px 60px rgba(79,70,229,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:4px;}
+
+/* SIDEBAR */
+#sb{position:fixed;top:0;left:0;width:var(--sb);height:100vh;background:var(--sur);border-right:1.5px solid var(--bdr);z-index:200;display:flex;flex-direction:column;overflow-y:auto;box-shadow:4px 0 24px rgba(79,70,229,.06);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+.sb-logo{padding:22px 20px 18px;display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--bdr);}
+.sb-mark{width:40px;height:40px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--p),var(--sky));display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3);transition:.3s;cursor:pointer;}
+.sb-mark:hover{transform:rotate(-8deg) scale(1.08);}
+.sb-appname{font-family:'Fraunces',serif;font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--p),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sb-sub{font-size:10px;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;}
+.sb-sec{padding:18px 14px 5px;font-size:10px;color:var(--tx3);letter-spacing:2px;text-transform:uppercase;font-weight:700;}
+.nav{margin:2px 10px;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:11px;cursor:pointer;color:var(--tx2);font-size:13.5px;font-weight:500;transition:.18s;position:relative;user-select:none;}
+.nav:hover{background:var(--bg2);color:var(--tx);}
+.nav.active{background:var(--plt);color:var(--p);font-weight:700;}
+.nav.active::before{content:'';position:absolute;left:0;top:18%;height:64%;width:3px;background:var(--p);border-radius:0 3px 3px 0;}
+.nav i{width:18px;text-align:center;font-size:14px;flex-shrink:0;}
+.npill{margin-left:auto;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;background:var(--ro);color:#fff;}
+.npill.em{background:var(--em);}
+.sb-foot{margin-top:auto;padding:12px;border-top:1.5px solid var(--bdr);}
+.urow{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;cursor:pointer;transition:.2s;}
+.urow:hover{background:var(--bg2);}
+.uav{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--p),var(--vi));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.28);}
+.uname{font-size:13px;font-weight:800;color:var(--tx);}
+.urole{font-size:11px;color:var(--tx3);display:flex;align-items:center;gap:5px;}
+@keyframes pulse-g{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5);}70%{box-shadow:0 0 0 5px rgba(34,197,94,0);}}
+.odot{width:7px;height:7px;border-radius:50%;background:#22c55e;border:2px solid var(--sur);display:inline-block;animation:pulse-g 2s infinite;}
+
+/* TOPBAR */
+#tb{position:fixed;top:0;left:var(--sb);right:0;height:62px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-bottom:1.5px solid var(--bdr);z-index:100;display:flex;align-items:center;padding:0 24px;gap:14px;transition:left .3s;}
+.hmbg{display:none;background:none;border:none;color:var(--tx2);font-size:20px;cursor:pointer;padding:6px;}
+#tb-title{font-family:'Fraunces',serif;font-weight:800;font-size:19px;color:var(--tx);flex:1;}
+.srch-wrap{position:relative;}
+.srch{display:flex;align-items:center;background:var(--bg2);border:1.5px solid var(--bdr);border-radius:10px;padding:8px 14px 8px 36px;width:255px;transition:.2s;position:relative;}
+.srch:focus-within{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(79,70,229,.1);}
+.srch .si{position:absolute;left:12px;color:var(--tx3);font-size:13px;pointer-events:none;}
+.srch input{background:none;border:none;outline:none;color:var(--tx);font-size:13px;width:100%;font-family:inherit;}
+.srch input::placeholder{color:var(--tx3);}
+.sr-drop{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--sur);border:1.5px solid var(--bdr);border-radius:12px;overflow:hidden;box-shadow:var(--shm);z-index:500;display:none;}
+.sr-drop.open{display:block;}
+.sr-item{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;transition:.15s;border-bottom:1px solid var(--bdr);}
+.sr-item:last-child{border-bottom:none;}
+.sr-item:hover{background:var(--plt);color:var(--p);}
+.sr-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.tb-right{display:flex;align-items:center;gap:8px;}
+.tbtn{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--bdr);background:var(--sur);color:var(--tx2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s;position:relative;font-size:14px;}
+.tbtn:hover{border-color:var(--p);color:var(--p);background:var(--plt);transform:translateY(-1px);}
+.tbtn .redot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--ro);border-radius:50%;border:2px solid var(--sur);}
+
+/* MAIN */
+#main{margin-left:var(--sb);padding-top:62px;min-height:100vh;transition:margin-left .3s;}
+.page{display:none;padding:26px;}
+.page.active{display:block;animation:fadeUp .35s cubic-bezier(.4,0,.2,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* PAGE HEADER */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;}
+.ph h1{font-family:'Fraunces',serif;font-weight:800;font-size:24px;}
+.ph p{font-size:13px;color:var(--tx2);margin-top:4px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:10px;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;transition:.18s;}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--sky));color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3);}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,70,229,.4);}
+.btn-p:active{transform:translateY(0);}
+.btn-g{background:none;border:1.5px solid var(--bdr);color:var(--tx2);}
+.btn-g:hover{border-color:var(--p);color:var(--p);background:var(--plt);}
+.btn-d{background:var(--rolt);border:1.5px solid #fecdd3;color:var(--ro);}
+.btn-d:hover{background:var(--ro);color:#fff;border-color:var(--ro);}
+.btn-em{background:var(--emlt);border:1.5px solid #a7f3d0;color:var(--em);}
+.btn-em:hover{background:var(--em);color:#fff;border-color:var(--em);}
+.btn-sm{padding:6px 12px;font-size:12px;}
+
+/* STAT CARDS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:22px;}
+.sc{background:var(--sur);border:1.5px solid var(--bdr);border-radius:var(--rad);padding:20px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.sc:hover{transform:translateY(-4px);box-shadow:var(--shm);border-color:transparent;}
+.sc::after{content:'';position:absolute;bottom:-18px;right:-18px;width:65px;height:65px;border-radius:50%;opacity:.08;}
+.sic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px;}
+.i-p{background:var(--plt);color:var(--p);}.c-p::after{background:var(--p);}
+.i-em{background:var(--emlt);color:var(--em);}.c-em::after{background:var(--em);}
+.i-sk{background:var(--sklt);color:var(--sky);}.c-sk::after{background:var(--sky);}
+.i-am{background:var(--amlt);color:var(--am);}.c-am::after{background:var(--am);}
+.i-ro{background:var(--rolt);color:var(--ro);}.c-ro::after{background:var(--ro);}
+.i-vi{background:var(--vilt);color:var(--vi);}.c-vi::after{background:var(--vi);}
+.slbl{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:4px;}
+.sval{font-family:'Fraunces',serif;font-size:32px;font-weight:800;color:var(--tx);}
+.strend{font-size:11px;font-weight:700;margin-top:5px;display:flex;align-items:center;gap:4px;}
+.t-up{color:var(--em);}.t-dn{color:var(--ro);}
+
+/* CARDS */
+.card{background:var(--sur);border:1.5px solid var(--bdr);border-radius:var(--rad);overflow:hidden;transition:.2s;}
+.card:hover{box-shadow:var(--sh);}
+.chd{padding:16px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ctit{font-size:14px;font-weight:800;color:var(--tx);}
+.cbd{padding:20px;}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+
+/* HERO */
+.hero{border-radius:20px;padding:32px;margin-bottom:22px;background:linear-gradient(135deg,#1a1d2e 0%,#2d1f6e 45%,#0c3a6e 100%);position:relative;overflow:hidden;}
+.h-orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;}
+.h-o1{width:260px;height:260px;background:rgba(79,70,229,.38);top:-70px;right:60px;}
+.h-o2{width:180px;height:180px;background:rgba(14,165,233,.32);bottom:-40px;right:20px;}
+.h-o3{width:100px;height:100px;background:rgba(124,58,237,.28);top:20px;left:38%;}
+.h-cnt{position:relative;z-index:2;}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:5px 14px;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:16px;backdrop-filter:blur(8px);}
+@keyframes wave{0%,100%{transform:rotate(0deg);}25%{transform:rotate(20deg);}75%{transform:rotate(-10deg);}}
+.wave{display:inline-block;animation:wave 2.5s ease-in-out infinite;}
+.h-name{font-family:'Fraunces',serif;font-weight:800;font-size:34px;color:#fff;line-height:1.15;margin-bottom:10px;}
+.h-name span{background:linear-gradient(90deg,#a5f3fc,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.h-sub{color:rgba(255,255,255,.65);font-size:14px;line-height:1.7;max-width:480px;}
+.h-chips{display:flex;gap:9px;margin:16px 0;flex-wrap:wrap;}
+.h-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;color:#fff;backdrop-filter:blur(6px);}
+.h-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.h-bp{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--p);padding:10px 20px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:800;font-family:inherit;transition:.2s;box-shadow:0 4px 16px rgba(0,0,0,.18);}
+.h-bp:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.28);}
+.h-bs{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#fff;padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.25);cursor:pointer;font-size:13px;font-weight:700;font-family:inherit;transition:.2s;backdrop-filter:blur(6px);}
+.h-bs:hover{background:rgba(255,255,255,.2);}
+
+/* PROGRESS */
+.pbar{background:var(--bg2);border-radius:20px;height:7px;overflow:hidden;}
+.pfil{height:100%;border-radius:20px;transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+
+/* TABLE */
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{padding:11px 14px;text-align:left;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--tx3);font-weight:700;border-bottom:1.5px solid var(--bdr);background:var(--sur2);}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--bg2);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr{transition:.15s;}
+tbody tr:hover td{background:var(--plt);}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.b-p{background:var(--plt);color:var(--p);}
+.b-sk{background:var(--sklt);color:var(--sky);}
+.b-em{background:var(--emlt);color:var(--em);}
+.b-am{background:var(--amlt);color:var(--am);}
+.b-ro{background:var(--rolt);color:var(--ro);}
+.b-vi{background:var(--vilt);color:var(--vi);}
+.b-gr{background:var(--bg2);color:var(--tx3);}
+
+/* AVATAR */
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--sky));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;border:2px solid var(--sur);flex-shrink:0;}
+.avg{display:flex;}.avg .av{margin-left:-6px;}.avg .av:first-child{margin-left:0;}
+
+/* TASK ROW */
+.trow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--bg2);transition:.18s;cursor:pointer;}
+.trow:last-child{border-bottom:none;}
+.trow:hover{background:var(--sur2);border-radius:8px;padding-left:8px;}
+.tchk{width:20px;height:20px;border-radius:6px;border:2px solid var(--bdr2);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:.2s;}
+.tchk:hover{border-color:var(--p);background:var(--plt);}
+.tchk.done{background:var(--em);border-color:var(--em);color:#fff;font-size:10px;}
+.tnm{font-size:13.5px;font-weight:600;color:var(--tx);}
+.tnm.done{text-decoration:line-through;color:var(--tx3);}
+.tmt{font-size:11px;color:var(--tx3);margin-top:2px;}
+.pri{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;}
+.ph-hi{background:var(--rolt);color:var(--ro);}
+.ph-md{background:var(--amlt);color:var(--am);}
+.ph-lo{background:var(--emlt);color:var(--em);}
+
+/* KANBAN */
+.kb{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;}
+.kc{min-width:255px;background:var(--sur2);border:1.5px solid var(--bdr);border-radius:var(--rad);overflow:hidden;flex-shrink:0;}
+.kc-hd{padding:12px 16px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;}
+.kc-t{font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.kdot{width:9px;height:9px;border-radius:50%;}
+.kcnt{background:var(--bg2);border:1px solid var(--bdr);color:var(--tx3);padding:1px 7px;border-radius:20px;font-size:11px;font-weight:700;}
+.kcards{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:120px;}
+.kcard{background:var(--sur);border:1.5px solid var(--bdr);border-radius:10px;padding:13px;cursor:grab;transition:all .18s;}
+.kcard:hover{border-color:var(--p);box-shadow:0 4px 16px rgba(79,70,229,.12);transform:translateY(-2px);}
+.kcard:active{cursor:grabbing;transform:scale(.97);}
+.ktag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:800;margin-bottom:7px;}
+.ktit{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:8px;line-height:1.4;}
+.kft{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--tx3);}
+.kadd{width:100%;padding:9px;border-radius:8px;border:1.5px dashed var(--bdr2);background:none;color:var(--tx3);cursor:pointer;font-size:12px;font-weight:700;transition:.18s;font-family:inherit;}
+.kadd:hover{border-color:var(--p);color:var(--p);background:var(--plt);}
+
+/* CALENDAR */
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;}
+.cdn{font-size:10px;color:var(--tx3);padding:7px 0;font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+.cd{padding:6px 3px;border-radius:9px;font-size:12.5px;cursor:pointer;transition:.18s;min-height:36px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:500;}
+.cd:hover{background:var(--plt);color:var(--p);}
+.cd.today{background:linear-gradient(135deg,var(--p),var(--sky));color:#fff;font-weight:800;box-shadow:0 3px 10px rgba(79,70,229,.3);}
+.cd.hev::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--am);}
+.cd.empty{color:var(--tx3);opacity:.4;cursor:default;}
+.cd.empty:hover{background:none;}
+
+/* BAR CHART */
+.bchart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 2px;}
+.bg{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.bp{display:flex;align-items:flex-end;gap:2px;height:100px;}
+.bar{border-radius:5px 5px 0 0;transition:height 1.3s cubic-bezier(.4,0,.2,1),opacity .3s;min-height:4px;width:13px;}
+.bar:hover{opacity:.7;cursor:pointer;}
+.blbl{font-size:10px;color:var(--tx3);font-weight:600;}
+
+/* DONUT */
+.dw{display:flex;align-items:center;gap:22px;}
+.leg{display:flex;flex-direction:column;gap:9px;}
+.li{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--tx2);}
+.ld{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+
+/* EMPLOYEE CARDS */
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:14px;}
+.ec{background:var(--sur);border:1.5px solid var(--bdr);border-radius:var(--rad);padding:20px;text-align:center;transition:all .22s;cursor:pointer;}
+.ec:hover{transform:translateY(-5px);box-shadow:var(--shm);border-color:var(--p);}
+.eav{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;margin:0 auto 12px;box-shadow:0 4px 14px rgba(0,0,0,.13);}
+.enm{font-size:14.5px;font-weight:800;color:var(--tx);}
+.erl{color:var(--tx3);font-size:12px;margin:3px 0 12px;}
+.ests{display:flex;justify-content:space-around;border-top:1px solid var(--bg2);padding-top:12px;}
+.esv{font-family:'Fraunces',serif;font-size:18px;font-weight:800;color:var(--tx);}
+.esl{font-size:10px;color:var(--tx3);font-weight:700;}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:24px;}
+.tl::before{content:'';position:absolute;left:8px;top:5px;bottom:5px;width:2px;background:linear-gradient(to bottom,var(--plt),var(--bdr));border-radius:2px;}
+.tli{position:relative;margin-bottom:18px;}
+.tldot{position:absolute;left:-20px;top:3px;width:12px;height:12px;border-radius:50%;border:2px solid var(--sur);box-shadow:0 0 0 2px var(--bdr);}
+.d-p{background:var(--p);}.d-sk{background:var(--sky);}.d-am{background:var(--am);}
+.d-em{background:var(--em);}.d-ro{background:var(--ro);}.d-vi{background:var(--vi);}
+.tltime{font-size:10px;color:var(--tx3);font-weight:600;margin-bottom:3px;}
+.tltit{font-size:13px;font-weight:700;color:var(--tx);}
+.tldesc{font-size:12px;color:var(--tx2);margin-top:2px;}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(26,29,46,.5);backdrop-filter:blur(6px);z-index:900;align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;}
+.modal{background:var(--sur);border:1.5px solid var(--bdr);border-radius:18px;width:min(520px,100%);max-height:90vh;overflow-y:auto;animation:mPop .28s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shl);}
+@keyframes mPop{from{opacity:0;transform:scale(.88) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.mhd{padding:20px 22px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--sur);z-index:1;}
+.mtit{font-size:16px;font-weight:800;color:var(--tx);}
+.mclose{background:none;border:none;color:var(--tx3);font-size:18px;cursor:pointer;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:.18s;}
+.mclose:hover{background:var(--bg2);color:var(--tx);}
+.mbody{padding:22px;}
+.mft{padding:14px 22px;border-top:1px solid var(--bdr);display:flex;gap:9px;justify-content:flex-end;background:var(--sur2);}
+.fg{margin-bottom:16px;}
+.fl{display:block;font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:7px;}
+.fi,.fsel,.fta{width:100%;background:var(--sur2);border:1.5px solid var(--bdr);border-radius:9px;padding:10px 13px;color:var(--tx);font-family:inherit;font-size:13px;outline:none;transition:.18s;}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(79,70,229,.1);}
+.fta{min-height:80px;resize:vertical;}
+.fsel option{background:#fff;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ferr{color:var(--ro);font-size:12px;margin-top:4px;display:none;}
+.ferr.show{display:block;}
+
+/* NOTIF PANEL */
+.np{position:fixed;top:62px;right:0;width:325px;height:calc(100vh - 62px);background:var(--sur);border-left:1.5px solid var(--bdr);z-index:300;transform:translateX(110%);transition:.3s cubic-bezier(.4,0,.2,1);overflow-y:auto;box-shadow:-8px 0 32px rgba(79,70,229,.09);}
+.np.open{transform:translateX(0);}
+.nphd{padding:18px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;}
+.nptit{font-size:15px;font-weight:800;color:var(--tx);}
+.ni{padding:13px 20px;border-bottom:1px solid var(--bg2);display:flex;gap:12px;cursor:pointer;transition:.18s;}
+.ni:hover{background:var(--bg2);}
+.ni.unread{border-left:3px solid var(--p);}
+.nicon{width:35px;height:35px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.ntit{font-size:12.5px;font-weight:700;color:var(--tx);}
+.nbody{font-size:11.5px;color:var(--tx2);margin-top:2px;line-height:1.4;}
+.ntime{font-size:10.5px;color:var(--tx3);margin-top:5px;font-weight:600;}
+
+/* CHIP */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.18s;background:var(--sur);border:1.5px solid var(--bdr);color:var(--tx2);}
+.chip:hover{border-color:var(--p);color:var(--p);}
+.chip.active{background:var(--plt);border-color:var(--p);color:var(--p);}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+
+/* SETTINGS */
+.srow{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--bg2);}
+.slbl{font-size:13px;font-weight:700;color:var(--tx);}
+.sdsc{font-size:11px;color:var(--tx3);margin-top:2px;}
+.tgl{position:relative;width:42px;height:23px;flex-shrink:0;}
+.tgl input{opacity:0;width:0;height:0;position:absolute;}
+.tsldr{position:absolute;inset:0;background:var(--bdr2);border-radius:12px;cursor:pointer;transition:.3s;}
+.tsldr::before{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.18);}
+.tgl input:checked+.tsldr{background:var(--p);}
+.tgl input:checked+.tsldr::before{transform:translateX(19px);}
+
+/* PROG ROW */
+.prow{margin-bottom:14px;}
+.plbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:5px;}
+
+/* URGENCY */
+.urg{height:3px;border-radius:2px;margin-top:6px;}
+.u-crit{background:linear-gradient(90deg,var(--ro),#f97316);}
+.u-hi{background:linear-gradient(90deg,var(--am),#fbbf24);}
+.u-lo{background:linear-gradient(90deg,var(--em),#34d399);}
+
+/* CONFIRM DIALOG */
+.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(26,29,46,.5);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;}
+.confirm-overlay.open{display:flex;}
+.confirm-box{background:var(--sur);border-radius:16px;padding:28px;width:min(380px,94vw);box-shadow:var(--shl);animation:mPop .25s cubic-bezier(.34,1.56,.64,1);text-align:center;}
+.confirm-icon{width:52px;height:52px;border-radius:50%;background:var(--rolt);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px;color:var(--ro);}
+.confirm-title{font-family:'Fraunces',serif;font-weight:800;font-size:18px;margin-bottom:8px;}
+.confirm-msg{font-size:13px;color:var(--tx2);margin-bottom:22px;line-height:1.6;}
+.confirm-btns{display:flex;gap:10px;justify-content:center;}
+
+/* TOAST */
+#toast-area{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{display:flex;align-items:center;gap:10px;background:var(--sur);border:1.5px solid var(--bdr);border-radius:12px;padding:13px 18px;font-size:13px;font-weight:700;box-shadow:var(--shm);transform:translateX(120px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.34,1.56,.64,1);max-width:300px;}
+.toast.show{transform:translateX(0);opacity:1;pointer-events:auto;}
+
+/* MOB */
+.mob-ov{display:none;position:fixed;inset:0;background:rgba(26,29,46,.45);z-index:199;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:48px 20px;color:var(--tx3);}
+.empty-state i{font-size:40px;margin-bottom:12px;display:block;opacity:.4;}
+.empty-state p{font-size:14px;font-weight:600;}
+
+/* RESPONSIVE */
+@media(max-width:780px){
+  #sb{transform:translateX(-100%);}
+  #sb.open{transform:translateX(0);}
+  .mob-ov.open{display:block;}
+  #tb{left:0;}
+  #main{margin-left:0;}
+  .hmbg{display:flex;}
+  .srch{display:none;}
+  .g2,.g3{grid-template-columns:1fr;}
+  .page{padding:14px;}
+  .kb{flex-direction:column;}
+  .kc{min-width:unset;}
+  .frow{grid-template-columns:1fr;}
+  .sg{grid-template-columns:1fr 1fr;}
+  .h-name{font-size:24px;}
+  .h-chips{display:none;}
+}
+@media(max-width:440px){.sg{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="mob-ov" id="mobOv" onclick="closeSB()"></div>
+
+<!-- SIDEBAR -->
+<aside id="sb">
+  <div class="sb-logo">
+    <div class="sb-mark" onclick="go('dashboard',null)"><i class="fas fa-layer-group"></i></div>
+    <div>
+      <div class="sb-appname">TaskFlow</div>
+      <div class="sb-sub">Workflow Manager</div>
+    </div>
+  </div>
+  <div class="sb-sec">Main</div>
+  <div class="nav active" data-page="dashboard" onclick="go('dashboard',this)"><i class="fas fa-th-large"></i> Dashboard</div>
+  <div class="nav" data-page="tasks" onclick="go('tasks',this)"><i class="fas fa-check-square"></i> Tasks <span class="npill" id="pill-tasks">12</span></div>
+  <div class="nav" data-page="kanban" onclick="go('kanban',this)"><i class="fas fa-columns"></i> Kanban Board</div>
+  <div class="nav" data-page="calendar" onclick="go('calendar',this)"><i class="fas fa-calendar-alt"></i> Calendar</div>
+  <div class="nav" data-page="deadlines" onclick="go('deadlines',this)"><i class="fas fa-clock"></i> Deadlines <span class="npill" id="pill-deadlines">3</span></div>
+  <div class="sb-sec">People</div>
+  <div class="nav" data-page="employees" onclick="go('employees',this)"><i class="fas fa-users"></i> Members <span class="npill em" id="pill-members">8</span></div>
+  <div class="nav" data-page="teams" onclick="go('teams',this)"><i class="fas fa-sitemap"></i> Teams</div>
+  <div class="sb-sec">Analytics</div>
+  <div class="nav" data-page="reports" onclick="go('reports',this)"><i class="fas fa-chart-bar"></i> Reports</div>
+  <div class="nav" data-page="activity" onclick="go('activity',this)"><i class="fas fa-history"></i> Activity Log</div>
+  <div class="sb-sec">Account</div>
+  <div class="nav" data-page="settings" onclick="go('settings',this)"><i class="fas fa-cog"></i> Settings</div>
+  <div class="sb-foot">
+    <div class="urow" onclick="go('settings',null)">
+      <div class="uav">TA</div>
+      <div style="flex:1;min-width:0;">
+        <div class="uname">Tanzim Akash</div>
+        <div class="urole"><span class="odot"></span> Online · Admin</div>
+      </div>
+      <i class="fas fa-chevron-right" style="color:var(--tx3);font-size:11px;"></i>
+    </div>
+  </div>
+</aside>
+
+<!-- TOPBAR -->
+<header id="tb">
+  <button class="hmbg" onclick="toggleSB()"><i class="fas fa-bars"></i></button>
+  <div id="tb-title">Dashboard</div>
+  <div class="srch-wrap">
+    <div class="srch">
+      <i class="fas fa-search si"></i>
+      <input type="text" id="srch-inp" placeholder="Search tasks, teams… (Ctrl+K)" oninput="doSearch(this.value)" onfocus="srOpen=true;doSearch(this.value)" onblur="setTimeout(()=>{srOpen=false;document.getElementById('sr-drop').classList.remove('open');},200)"/>
+    </div>
+    <div class="sr-drop" id="sr-drop"></div>
+  </div>
+  <div class="tb-right">
+    <button class="tbtn" onclick="openM('taskModal')" title="New Task (Ctrl+N)"><i class="fas fa-plus"></i></button>
+    <button class="tbtn" onclick="toggleNP()" title="Notifications"><i class="fas fa-bell"></i><div class="redot"></div></button>
+    <button class="tbtn" onclick="go('settings',null)" title="Profile">
+      <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--vi));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;">TA</div>
+    </button>
+  </div>
+</header>
+
+<!-- NOTIFICATION PANEL -->
+<div class="np" id="np">
+  <div class="nphd">
+    <span class="nptit">Notifications</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="badge b-ro" style="font-size:10px;" id="notif-count">3 New</span>
+      <button class="btn btn-g btn-sm" onclick="markAllRead()">Mark all read</button>
+      <button style="background:none;border:none;color:var(--tx3);cursor:pointer;font-size:14px;" onclick="toggleNP()"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+  <div id="notif-list">
+    <div class="ni unread" onclick="readNotif(this,'Deadline Alert')"><div class="nicon" style="background:var(--rolt);color:var(--ro)"><i class="fas fa-fire"></i></div><div><div class="ntit">Deadline Alert 🔥</div><div class="nbody">Task "UI Overhaul" due in 2 hours</div><div class="ntime">2 min ago</div></div></div>
+    <div class="ni unread" onclick="readNotif(this,'New Member Added')"><div class="nicon" style="background:var(--plt);color:var(--p)"><i class="fas fa-user-plus"></i></div><div><div class="ntit">New Member Added</div><div class="nbody">Member 3 joined Team B</div><div class="ntime">1 hour ago</div></div></div>
+    <div class="ni unread" onclick="readNotif(this,'Task Completed')"><div class="nicon" style="background:var(--emlt);color:var(--em)"><i class="fas fa-check-circle"></i></div><div><div class="ntit">Task Completed ✅</div><div class="nbody">API Integration v2.0 marked done</div><div class="ntime">3 hours ago</div></div></div>
+    <div class="ni" onclick="readNotif(this,'New Comment')"><div class="nicon" style="background:var(--vilt);color:var(--vi)"><i class="fas fa-comment"></i></div><div><div class="ntit">New Comment</div><div class="nbody">Comment added on Database Migration</div><div class="ntime">5 hours ago</div></div></div>
+    <div class="ni" onclick="readNotif(this,'Sprint Review')"><div class="nicon" style="background:var(--amlt);color:var(--am)"><i class="fas fa-calendar-check"></i></div><div><div class="ntit">Sprint Review Today</div><div class="nbody">Meeting scheduled at 3:00 PM</div><div class="ntime">Yesterday</div></div></div>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-overlay" id="confirmDialog">
+  <div class="confirm-box">
+    <div class="confirm-icon"><i class="fas fa-trash"></i></div>
+    <div class="confirm-title" id="confirm-title">Delete Task?</div>
+    <div class="confirm-msg" id="confirm-msg">This action cannot be undone.</div>
+    <div class="confirm-btns">
+      <button class="btn btn-g" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-d" id="confirm-ok-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- DASHBOARD -->
+<section class="page active" id="page-dashboard">
+  <div class="hero">
+    <div class="h-orb h-o1"></div><div class="h-orb h-o2"></div><div class="h-orb h-o3"></div>
+    <div class="h-cnt">
+      <div class="h-badge"><span class="wave">👋</span> Great day to be productive!</div>
+      <div class="h-name">Hello, <span>Tanzim Akash</span></div>
+      <div class="h-sub">You're managing <strong style="color:#a5f3fc" id="dash-active-count">12 active tasks</strong> across 5 teams. There are <strong style="color:#fca5a5" id="dash-overdue-count">3 overdue items</strong> requiring immediate attention today.</div>
+      <div class="h-chips">
+        <div class="h-chip"><i class="fas fa-tasks"></i> <span id="chip-total">148</span> Total Tasks</div>
+        <div class="h-chip"><i class="fas fa-users"></i> <span id="chip-members">8</span> Members</div>
+        <div class="h-chip"><i class="fas fa-chart-line"></i> <span id="chip-rate">65%</span> Completion</div>
+        <div class="h-chip"><i class="fas fa-sitemap"></i> 5 Active Teams</div>
+      </div>
+      <div class="h-btns">
+        <button class="h-bp" onclick="openM('taskModal')"><i class="fas fa-plus"></i> Create Task</button>
+        <button class="h-bs" onclick="go('reports',null)"><i class="fas fa-chart-bar"></i> Analytics</button>
+        <button class="h-bs" onclick="go('deadlines',null)"><i class="fas fa-fire"></i> View Overdue</button>
+      </div>
+    </div>
+  </div>
+  <div class="sg">
+    <div class="sc c-p" onclick="go('tasks',null)" title="View all tasks">
+      <div class="sic i-p"><i class="fas fa-tasks"></i></div>
+      <div class="slbl">Total Tasks</div>
+      <div class="sval" id="stat-total" data-target="0">0</div>
+      <div class="strend t-up"><i class="fas fa-arrow-up"></i> +8 this week</div>
+    </div>
+    <div class="sc c-em" onclick="go('tasks',null)">
+      <div class="sic i-em"><i class="fas fa-check-circle"></i></div>
+      <div class="slbl">Completed</div>
+      <div class="sval" id="stat-done" data-target="0">0</div>
+      <div class="strend t-up"><i class="fas fa-arrow-up"></i> <span id="stat-rate">0%</span> rate</div>
+    </div>
+    <div class="sc c-sk">
+      <div class="sic i-sk"><i class="fas fa-spinner"></i></div>
+      <div class="slbl">In Progress</div>
+      <div class="sval" id="stat-prog" data-target="0">0</div>
+      <div class="strend t-up"><i class="fas fa-arrow-up"></i> active now</div>
+    </div>
+    <div class="sc c-ro" onclick="go('deadlines',null)">
+      <div class="sic i-ro"><i class="fas fa-exclamation-triangle"></i></div>
+      <div class="slbl">Overdue</div>
+      <div class="sval" id="stat-over" data-target="0">0</div>
+      <div class="strend t-dn"><i class="fas fa-arrow-right"></i> Needs action</div>
+    </div>
+    <div class="sc c-vi" onclick="go('employees',null)">
+      <div class="sic i-vi"><i class="fas fa-users"></i></div>
+      <div class="slbl">Members</div>
+      <div class="sval" id="stat-mem" data-target="0">0</div>
+      <div class="strend t-up"><i class="fas fa-arrow-up"></i> +1 this month</div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="chd"><span class="ctit">Weekly Performance</span><span style="font-size:11px;color:var(--em);font-weight:700;display:flex;align-items:center;gap:5px;"><span class="odot" style="background:var(--em);border-color:var(--sur)"></span> Live</span></div>
+      <div class="cbd">
+        <div class="bchart" id="barChart"></div>
+        <div style="display:flex;justify-content:center;gap:18px;margin-top:10px;">
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx3);font-weight:700;"><span style="width:9px;height:9px;background:var(--p);border-radius:2px;display:inline-block"></span>Completed</span>
+          <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx3);font-weight:700;"><span style="width:9px;height:9px;background:var(--sklt);border:1.5px solid var(--sky);border-radius:2px;display:inline-block"></span>Assigned</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="chd"><span class="ctit">Task Distribution</span></div>
+      <div class="cbd">
+        <div class="dw">
+          <svg width="115" height="115" viewBox="0 0 115 115" style="flex-shrink:0" id="donut-svg">
+            <circle cx="57.5" cy="57.5" r="44" fill="none" stroke="var(--bg2)" stroke-width="15"/>
+            <circle cx="57.5" cy="57.5" r="44" fill="none" stroke="var(--em)" stroke-width="15" stroke-dasharray="179 97" stroke-dashoffset="0" transform="rotate(-90 57.5 57.5)"/>
+            <circle cx="57.5" cy="57.5" r="44" fill="none" stroke="var(--sky)" stroke-width="15" stroke-dasharray="70 206" stroke-dashoffset="-179" transform="rotate(-90 57.5 57.5)"/>
+            <circle cx="57.5" cy="57.5" r="44" fill="none" stroke="var(--am)" stroke-width="15" stroke-dasharray="23 253" stroke-dashoffset="-249" transform="rotate(-90 57.5 57.5)"/>
+            <circle cx="57.5" cy="57.5" r="44" fill="none" stroke="var(--ro)" stroke-width="15" stroke-dasharray="4 272" stroke-dashoffset="-272" transform="rotate(-90 57.5 57.5)"/>
+            <text x="57.5" y="53" text-anchor="middle" fill="var(--tx)" font-family="Fraunces" font-size="15" font-weight="800" id="donut-pct">65%</text>
+            <text x="57.5" y="67" text-anchor="middle" fill="var(--tx3)" font-size="9" font-weight="600">done</text>
+          </svg>
+          <div class="leg">
+            <div class="li"><div class="ld" style="background:var(--em)"></div>Completed (<span id="leg-done">65%</span>)</div>
+            <div class="li"><div class="ld" style="background:var(--sky)"></div>In Progress (<span id="leg-prog">25%</span>)</div>
+            <div class="li"><div class="ld" style="background:var(--am)"></div>Pending (<span id="leg-pend">8%</span>)</div>
+            <div class="li"><div class="ld" style="background:var(--ro)"></div>Overdue (<span id="leg-over">2%</span>)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="chd"><span class="ctit">Quick Tasks</span><button class="btn btn-g btn-sm" onclick="go('tasks',null)">View All →</button></div>
+      <div class="cbd" style="padding:0 20px;" id="dash-tasks"></div>
+    </div>
+    <div class="card">
+      <div class="chd"><span class="ctit">Live Activity Feed</span><span style="font-size:11px;color:var(--em);font-weight:700;display:flex;align-items:center;gap:4px;"><span class="odot" style="background:var(--em);border-color:var(--sur)"></span>Live</span></div>
+      <div class="cbd" style="padding:14px 20px;" id="dash-activity"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="page-tasks">
+  <div class="ph">
+    <div><h1>All Tasks</h1><p>Manage and track tasks across all teams</p></div>
+    <button class="btn btn-p" onclick="openM('taskModal')"><i class="fas fa-plus"></i> New Task</button>
+  </div>
+  <div class="chip-row" id="task-chips">
+    <div class="chip active" onclick="filterT('all',this)">All</div>
+    <div class="chip" onclick="filterT('todo',this)">To Do</div>
+    <div class="chip" onclick="filterT('progress',this)">In Progress</div>
+    <div class="chip" onclick="filterT('review',this)">Review</div>
+    <div class="chip" onclick="filterT('done',this)">Done</div>
+    <div class="chip" onclick="filterT('overdue',this)">🔴 Overdue</div>
+  </div>
+  <div class="card">
+    <div class="chd">
+      <span class="ctit">Task Registry (<span id="task-count-lbl">0</span>)</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select class="fsel btn-sm" style="width:auto;padding:6px 12px;" id="sort-select" onchange="sortTasks(this.value)">
+          <option value="">Sort by…</option>
+          <option value="name">Name A–Z</option>
+          <option value="pri">Priority</option>
+          <option value="due">Deadline</option>
+          <option value="prog">Progress</option>
+        </select>
+        <button class="btn btn-g btn-sm" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button>
+      </div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Task</th><th>Assigned To</th><th>Team</th><th>Priority</th><th>Status</th><th>Deadline</th><th>Progress</th><th>Actions</th></tr></thead><tbody id="tbl-body"></tbody></table></div>
+  </div>
+</section>
+
+<!-- KANBAN -->
+<section class="page" id="page-kanban">
+  <div class="ph">
+    <div><h1>Kanban Board</h1><p>Visual workflow — drag cards across stages</p></div>
+    <button class="btn btn-p" onclick="openM('taskModal')"><i class="fas fa-plus"></i> Add Task</button>
+  </div>
+  <div class="kb" id="kanban-board"></div>
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="page-calendar">
+  <div class="ph">
+    <div><h1>Calendar</h1><p>Task and deadline calendar view</p></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn btn-g btn-sm" onclick="calNav(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+      <button class="btn btn-g btn-sm" onclick="calToday()">Today</button>
+      <button class="btn btn-g btn-sm" onclick="calNav(1)">Next <i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="chd"><span class="ctit" id="cal-title">June 2025</span></div>
+      <div class="cbd"><div class="cg" id="cal-grid"></div></div>
+    </div>
+    <div class="card">
+      <div class="chd"><span class="ctit" id="cal-day-title">Upcoming Deadlines</span></div>
+      <div id="cal-day-tasks" class="cbd" style="padding:0 20px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEADLINES -->
+<section class="page" id="page-deadlines">
+  <div class="ph">
+    <div><h1>Deadlines</h1><p>Monitor all task deadlines and urgency levels</p></div>
+    <button class="btn btn-p" onclick="openM('taskModal')"><i class="fas fa-plus"></i> Add Task</button>
+  </div>
+  <div class="card" style="margin-bottom:18px;">
+    <div class="chd"><span class="ctit" style="color:var(--ro)"><i class="fas fa-exclamation-circle"></i>&nbsp; Overdue Tasks (<span id="overdue-count">0</span>)</span></div>
+    <div class="tw"><table><thead><tr><th>Task</th><th>Team</th><th>Was Due</th><th>Days Overdue</th><th>Actions</th></tr></thead><tbody id="overdue-body"></tbody></table></div>
+  </div>
+  <div class="card">
+    <div class="chd"><span class="ctit">Upcoming Deadlines (<span id="upcoming-count">0</span>)</span></div>
+    <div class="tw"><table><thead><tr><th>Task</th><th>Team</th><th>Due Date</th><th>Urgency</th><th>Progress</th><th>Actions</th></tr></thead><tbody id="upcoming-body"></tbody></table></div>
+  </div>
+</section>
+
+<!-- EMPLOYEES -->
+<section class="page" id="page-employees">
+  <div class="ph">
+    <div><h1>Team Members</h1><p>Manage your full workforce records</p></div>
+    <button class="btn btn-p" onclick="openM('empModal')"><i class="fas fa-user-plus"></i> Add Member</button>
+  </div>
+  <div class="chip-row" id="emp-chips">
+    <div class="chip active" onclick="filterE('all',this)">All Members</div>
+    <div class="chip" onclick="filterE('Team A',this)">Team A</div>
+    <div class="chip" onclick="filterE('Team B',this)">Team B</div>
+    <div class="chip" onclick="filterE('Team C',this)">Team C</div>
+    <div class="chip" onclick="filterE('Team D',this)">Team D</div>
+    <div class="chip" onclick="filterE('Team E',this)">Team E</div>
+  </div>
+  <div class="eg" id="emp-grid"></div>
+</section>
+
+<!-- TEAMS -->
+<section class="page" id="page-teams">
+  <div class="ph">
+    <div><h1>Teams</h1><p>Organize members into functional departments</p></div>
+    <button class="btn btn-p" onclick="openM('teamModal')"><i class="fas fa-plus"></i> New Team</button>
+  </div>
+  <div class="g3" id="teams-grid"></div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="page-reports">
+  <div class="ph">
+    <div><h1>Reports & Analytics</h1><p>Performance and productivity insights</p></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-g" onclick="exportCSV()"><i class="fas fa-download"></i> Export CSV</button>
+      <button class="btn btn-p" onclick="printReport()"><i class="fas fa-print"></i> Print Report</button>
+    </div>
+  </div>
+  <div class="sg">
+    <div class="sc c-p"><div class="sic i-p"><i class="fas fa-percentage"></i></div><div class="slbl">Completion Rate</div><div class="sval" id="rep-rate">0%</div><div class="strend t-up">+5% vs last month</div></div>
+    <div class="sc c-em"><div class="sic i-em"><i class="fas fa-tachometer-alt"></i></div><div class="slbl">Tasks/Member</div><div class="sval" id="rep-tpm">0</div><div class="strend t-up">avg per member</div></div>
+    <div class="sc c-am"><div class="sic i-am"><i class="fas fa-calendar-day"></i></div><div class="slbl">On-Time Delivery</div><div class="sval">87%</div><div class="strend t-up">+3% improvement</div></div>
+    <div class="sc c-vi"><div class="sic i-vi"><i class="fas fa-user-clock"></i></div><div class="slbl">Total Members</div><div class="sval" id="rep-mem">0</div><div class="strend t-up">across 5 teams</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="chd"><span class="ctit">Team Performance</span></div>
+      <div class="cbd" id="rep-perf"></div>
+    </div>
+    <div class="card">
+      <div class="chd"><span class="ctit">Top Performers</span></div>
+      <div class="cbd" style="padding:0 20px;" id="rep-top"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <div class="chd"><span class="ctit">All Tasks Summary</span></div>
+    <div class="tw"><table><thead><tr><th>Task</th><th>Team</th><th>Priority</th><th>Status</th><th>Progress</th><th>Deadline</th></tr></thead><tbody id="rep-tasks-body"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ACTIVITY -->
+<section class="page" id="page-activity">
+  <div class="ph">
+    <div><h1>Activity Log</h1><p>Full audit trail of all system events</p></div>
+    <div style="display:flex;gap:8px;">
+      <select class="fsel btn-sm" style="width:auto;" id="act-filter" onchange="renderActivity()">
+        <option value="all">All Types</option>
+        <option value="task">Tasks Only</option>
+        <option value="member">Members Only</option>
+      </select>
+      <button class="btn btn-g btn-sm" onclick="exportActivityLog()"><i class="fas fa-download"></i> Export</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="chd"><span class="ctit">System Events</span><span style="font-size:11px;color:var(--tx3);font-weight:700;" id="act-count-lbl">0 events</span></div>
+    <div class="tw"><table><thead><tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Target</th><th>Type</th></tr></thead><tbody id="act-log"></tbody></table></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="page-settings">
+  <div class="ph"><div><h1>Settings</h1><p>Account, preferences and system configuration</p></div></div>
+  <div class="g2">
+    <div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="chd"><span class="ctit">Profile</span></div>
+        <div class="cbd">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+            <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--vi));display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3);flex-shrink:0;cursor:pointer;" onclick="toast('Photo upload coming soon','am')" title="Click to change photo">TA</div>
+            <div>
+              <div style="font-family:'Fraunces',serif;font-weight:800;font-size:18px;" id="profile-name-display">Tanzim Akash</div>
+              <div style="color:var(--tx3);font-size:12px;font-weight:600;">System Administrator</div>
+              <button class="btn btn-g btn-sm" style="margin-top:7px;" onclick="toast('Photo upload coming soon','am')">Change Photo</button>
+            </div>
+          </div>
+          <div class="fg"><label class="fl">Full Name</label><input class="fi" id="s-name" value="Tanzim Akash"/></div>
+          <div class="fg"><label class="fl">Email</label><input class="fi" id="s-email" value="tanzim@taskflow.io"/></div>
+          <div class="fg"><label class="fl">Role</label><input class="fi" value="Admin" readonly style="opacity:.6;cursor:not-allowed;"/></div>
+          <div class="fg"><label class="fl">Bio</label><textarea class="fta" id="s-bio" style="min-height:60px;" placeholder="Tell your team about yourself…"></textarea></div>
+          <button class="btn btn-p" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chd"><span class="ctit">Change Password</span></div>
+        <div class="cbd">
+          <div class="fg"><label class="fl">Current Password</label><input class="fi" type="password" id="s-cur-pw" placeholder="Enter current password"/></div>
+          <div class="fg"><label class="fl">New Password</label><input class="fi" type="password" id="s-new-pw" placeholder="Min 8 characters"/></div>
+          <div class="fg"><label class="fl">Confirm Password</label><input class="fi" type="password" id="s-conf-pw" placeholder="Repeat new password"/></div>
+          <button class="btn btn-p" onclick="changePassword()"><i class="fas fa-lock"></i> Update Password</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="chd"><span class="ctit">Notifications</span></div>
+        <div class="cbd">
+          <div class="srow"><div><div class="slbl">Deadline Alerts</div><div class="sdsc">Get notified before task deadlines</div></div><label class="tgl"><input type="checkbox" checked id="t-deadline"><span class="tsldr"></span></label></div>
+          <div class="srow"><div><div class="slbl">Task Assignments</div><div class="sdsc">When tasks are assigned to your account</div></div><label class="tgl"><input type="checkbox" checked id="t-assign"><span class="tsldr"></span></label></div>
+          <div class="srow"><div><div class="slbl">Team Updates</div><div class="sdsc">Changes in team membership</div></div><label class="tgl"><input type="checkbox" id="t-team"><span class="tsldr"></span></label></div>
+          <div class="srow"><div><div class="slbl">Weekly Digest</div><div class="sdsc">Summary email every Monday</div></div><label class="tgl"><input type="checkbox" checked id="t-digest"><span class="tsldr"></span></label></div>
+          <div class="srow"><div><div class="slbl">Overdue Reminders</div><div class="sdsc">Daily reminders for overdue tasks</div></div><label class="tgl"><input type="checkbox" checked id="t-overdue"><span class="tsldr"></span></label></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chd"><span class="ctit">System</span></div>
+        <div class="cbd">
+          <div class="srow"><div><div class="slbl">Auto-Archive Completed</div><div class="sdsc">Archive done tasks after 30 days</div></div><label class="tgl"><input type="checkbox" checked><span class="tsldr"></span></label></div>
+          <div class="srow"><div><div class="slbl">Two-Factor Auth</div><div class="sdsc">Extra security for your account</div></div><label class="tgl"><input type="checkbox" id="t-2fa" onchange="toggle2FA(this)"><span class="tsldr"></span></label></div>
+          <div class="srow"><div><div class="slbl">Compact View</div><div class="sdsc">Reduce spacing in tables</div></div><label class="tgl"><input type="checkbox" id="t-compact" onchange="toggleCompact(this)"><span class="tsldr"></span></label></div>
+          <div class="srow"><div><div class="slbl">Dark Mode</div><div class="sdsc">Switch to dark theme</div></div><label class="tgl"><input type="checkbox" id="t-dark" onchange="toggleDark(this)"><span class="tsldr"></span></label></div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-em" onclick="exportAllData()"><i class="fas fa-download"></i> Export All Data</button>
+            <button class="btn btn-d" onclick="confirmSignOut()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- TASK MODAL -->
+<div class="overlay" id="taskModal" onclick="closeOnOv(event,'taskModal')">
+  <div class="modal">
+    <div class="mhd">
+      <span class="mtit" id="taskModal-title"><i class="fas fa-plus-circle" style="color:var(--p)"></i>&nbsp; Create New Task</span>
+      <button class="mclose" onclick="closeM('taskModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mbody">
+      <input type="hidden" id="edit-task-id"/>
+      <div class="fg">
+        <label class="fl">Task Name *</label>
+        <input class="fi" id="t-name" placeholder="Enter task name…"/>
+        <div class="ferr" id="t-name-err">Task name is required</div>
+      </div>
+      <div class="fg"><label class="fl">Description</label><textarea class="fta" id="t-desc" placeholder="Describe the task in detail…"></textarea></div>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl">Assigned Member</label>
+          <select class="fsel" id="t-member">
+            <option value="Member 1">Member 1</option>
+            <option value="Member 2">Member 2</option>
+            <option value="Member 3">Member 3</option>
+            <option value="Member 4">Member 4</option>
+            <option value="Member 5">Member 5</option>
+            <option value="Member 6">Member 6</option>
+            <option value="Member 7">Member 7</option>
+            <option value="Member 8">Member 8</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Team</label>
+          <select class="fsel" id="t-team">
+            <option value="Team A">Team A</option>
+            <option value="Team B">Team B</option>
+            <option value="Team C">Team C</option>
+            <option value="Team D">Team D</option>
+            <option value="Team E">Team E</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl">Priority</label>
+          <select class="fsel" id="t-pri">
+            <option value="high">High</option>
+            <option value="med">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Status</label>
+          <select class="fsel" id="t-status">
+            <option value="todo">To Do</option>
+            <option value="progress">In Progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl">Deadline *</label>
+          <input class="fi" type="date" id="t-due"/>
+          <div class="ferr" id="t-due-err">Deadline is required</div>
+        </div>
+        <div class="fg">
+          <label class="fl">Progress (0–100)</label>
+          <input class="fi" type="number" id="t-prog" min="0" max="100" placeholder="0"/>
+        </div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-g" onclick="closeM('taskModal')">Cancel</button>
+      <button class="btn btn-p" onclick="saveTask()"><i class="fas fa-save"></i> <span id="task-save-lbl">Create Task</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBER MODAL -->
+<div class="overlay" id="empModal" onclick="closeOnOv(event,'empModal')">
+  <div class="modal">
+    <div class="mhd">
+      <span class="mtit" id="empModal-title"><i class="fas fa-user-plus" style="color:var(--em)"></i>&nbsp; Add New Member</span>
+      <button class="mclose" onclick="closeM('empModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mbody">
+      <input type="hidden" id="edit-emp-id"/>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl">Member Label *</label>
+          <input class="fi" id="e-label" placeholder="e.g. Member 9"/>
+          <div class="ferr" id="e-label-err">Member label is required</div>
+        </div>
+        <div class="fg">
+          <label class="fl">Role / Title</label>
+          <input class="fi" id="e-role" placeholder="e.g. Engineer"/>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" id="e-email" placeholder="member@company.com"/></div>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl">Team</label>
+          <select class="fsel" id="e-team">
+            <option value="Team A">Team A</option>
+            <option value="Team B">Team B</option>
+            <option value="Team C">Team C</option>
+            <option value="Team D">Team D</option>
+            <option value="Team E">Team E</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Start Date</label>
+          <input class="fi" type="date" id="e-date"/>
+        </div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-g" onclick="closeM('empModal')">Cancel</button>
+      <button class="btn btn-p" onclick="saveMember()"><i class="fas fa-save"></i> <span id="emp-save-lbl">Add Member</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM MODAL -->
+<div class="overlay" id="teamModal" onclick="closeOnOv(event,'teamModal')">
+  <div class="modal">
+    <div class="mhd">
+      <span class="mtit"><i class="fas fa-sitemap" style="color:var(--sky)"></i>&nbsp; Create New Team</span>
+      <button class="mclose" onclick="closeM('teamModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mbody">
+      <div class="fg">
+        <label class="fl">Team Name *</label>
+        <input class="fi" id="tm-name" placeholder="e.g. Team F"/>
+        <div class="ferr" id="tm-name-err">Team name is required</div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label class="fl">Icon</label>
+          <select class="fsel" id="tm-icon">
+            <option value="fa-code">Code</option>
+            <option value="fa-paint-brush">Design</option>
+            <option value="fa-server">Backend</option>
+            <option value="fa-bug">QA</option>
+            <option value="fa-chart-pie">Analytics</option>
+            <option value="fa-bullhorn">Marketing</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl">Initial Members</label>
+          <input class="fi" type="number" id="tm-members" min="0" max="20" placeholder="0"/>
+        </div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-g" onclick="closeM('teamModal')">Cancel</button>
+      <button class="btn btn-p" onclick="saveTeam()"><i class="fas fa-plus"></i> Create Team</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW TASK MODAL -->
+<div class="overlay" id="viewTaskModal" onclick="closeOnOv(event,'viewTaskModal')">
+  <div class="modal">
+    <div class="mhd">
+      <span class="mtit"><i class="fas fa-eye" style="color:var(--sky)"></i>&nbsp; Task Details</span>
+      <button class="mclose" onclick="closeM('viewTaskModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mbody" id="view-task-content"></div>
+    <div class="mft">
+      <button class="btn btn-g" onclick="closeM('viewTaskModal')">Close</button>
+      <button class="btn btn-p" id="view-edit-btn"><i class="fas fa-edit"></i> Edit Task</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-area"></div>
+
+<script>
+/* ═══ DATA ═══ */
+let TASKS=[
+  {id:1,name:"API Integration v2.0",member:"Member 1",team:"Team A",pri:"high",status:"done",due:"2025-06-20",prog:100,desc:"Integrate the new REST API endpoints with proper authentication and error handling."},
+  {id:2,name:"Dashboard Redesign",member:"Member 2",team:"Team B",pri:"med",status:"progress",due:"2025-06-25",prog:60,desc:"Redesign the main dashboard with improved UX and responsive layout."},
+  {id:3,name:"Database Migration",member:"Member 3",team:"Team C",pri:"high",status:"progress",due:"2025-06-28",prog:35,desc:"Migrate legacy database to PostgreSQL with zero downtime."},
+  {id:4,name:"Write Unit Tests",member:"Member 4",team:"Team D",pri:"low",status:"todo",due:"2025-07-01",prog:0,desc:"Achieve 80% test coverage for all critical modules."},
+  {id:5,name:"Client Presentation",member:"Member 5",team:"Team E",pri:"high",status:"todo",due:"2025-06-22",prog:10,desc:"Prepare slides and demo for the Q3 client review meeting."},
+  {id:6,name:"Logo Refresh",member:"Member 2",team:"Team B",pri:"low",status:"done",due:"2025-06-18",prog:100,desc:"Update brand logo with modern design."},
+  {id:7,name:"Security Audit",member:"Member 6",team:"Team D",pri:"high",status:"overdue",due:"2025-06-17",prog:45,desc:"Complete a full security audit including penetration testing."},
+  {id:8,name:"Newsletter Design",member:"Member 7",team:"Team B",pri:"med",status:"progress",due:"2025-06-30",prog:70,desc:"Design the monthly newsletter template for marketing."},
+  {id:9,name:"Payment Gateway",member:"Member 1",team:"Team A",pri:"high",status:"overdue",due:"2025-06-19",prog:80,desc:"Set up and test Stripe payment gateway integration."},
+  {id:10,name:"Q2 Report",member:"Member 5",team:"Team E",pri:"med",status:"progress",due:"2025-06-30",prog:55,desc:"Compile Q2 financial and performance report."},
+  {id:11,name:"Mobile Wireframes",member:"Member 2",team:"Team B",pri:"high",status:"review",due:"2025-06-26",prog:90,desc:"Create wireframes for the mobile app MVP screens."},
+  {id:12,name:"SEO Optimization",member:"Member 8",team:"Team C",pri:"low",status:"todo",due:"2025-07-05",prog:0,desc:"Optimize all landing pages for search engine ranking."},
+];
+let nextTaskId=13;
+
+let MEMBERS=[
+  {id:"M1",label:"Member 1",role:"Engineer",team:"Team A",tasks:15,done:14,g:"linear-gradient(135deg,#4f46e5,#0ea5e9)"},
+  {id:"M2",label:"Member 2",role:"Designer",team:"Team B",tasks:18,done:17,g:"linear-gradient(135deg,#7c3aed,#f59e0b)"},
+  {id:"M3",label:"Member 3",role:"Backend Dev",team:"Team C",tasks:11,done:9,g:"linear-gradient(135deg,#059669,#0ea5e9)"},
+  {id:"M4",label:"Member 4",role:"QA Engineer",team:"Team D",tasks:12,done:10,g:"linear-gradient(135deg,#e11d48,#7c3aed)"},
+  {id:"M5",label:"Member 5",role:"Project Lead",team:"Team E",tasks:13,done:11,g:"linear-gradient(135deg,#d97706,#059669)"},
+  {id:"M6",label:"Member 6",role:"DevOps",team:"Team D",tasks:10,done:8,g:"linear-gradient(135deg,#0ea5e9,#059669)"},
+  {id:"M7",label:"Member 7",role:"Content Strat.",team:"Team B",tasks:9,done:7,g:"linear-gradient(135deg,#7c3aed,#e11d48)"},
+  {id:"M8",label:"Member 8",role:"SEO Specialist",team:"Team C",tasks:8,done:5,g:"linear-gradient(135deg,#f59e0b,#4f46e5)"},
+];
+let nextMemberId=9;
+
+let TEAMS_DATA=[
+  {name:"Team A",icon:"fa-code",color:"var(--p)",badge:"b-p",rate:72},
+  {name:"Team B",icon:"fa-paint-brush",color:"var(--vi)",badge:"b-vi",rate:88},
+  {name:"Team C",icon:"fa-server",color:"var(--sky)",badge:"b-sk",rate:60},
+  {name:"Team D",icon:"fa-bug",color:"var(--ro)",badge:"b-ro",rate:79},
+  {name:"Team E",icon:"fa-chart-pie",color:"var(--em)",badge:"b-em",rate:95},
+];
+
+let ACTIVITY_LOG=[
+  {time:"Jun 20, 09:12",actor:"Tanzim Akash",action:"Completed",target:"API Integration v2.0",type:"task"},
+  {time:"Jun 20, 08:44",actor:"Member 2",action:"Updated",target:"Dashboard Redesign",type:"task"},
+  {time:"Jun 20, 08:31",actor:"Tanzim Akash",action:"Added",target:"Member 8",type:"member"},
+  {time:"Jun 19, 17:20",actor:"Member 5",action:"Created",target:"Q2 Report",type:"task"},
+  {time:"Jun 19, 15:10",actor:"Member 6",action:"Commented",target:"Security Audit",type:"task"},
+  {time:"Jun 19, 14:05",actor:"Tanzim Akash",action:"Reassigned",target:"Payment Gateway",type:"task"},
+  {time:"Jun 19, 11:30",actor:"Member 7",action:"Started",target:"Newsletter Design",type:"task"},
+  {time:"Jun 19, 09:00",actor:"Tanzim Akash",action:"Created",target:"SEO Optimization",type:"task"},
+  {time:"Jun 18, 17:00",actor:"Member 2",action:"Completed",target:"Logo Refresh",type:"task"},
+  {time:"Jun 18, 14:22",actor:"Tanzim Akash",action:"Added",target:"Member 3",type:"member"},
+  {time:"Jun 18, 11:15",actor:"Member 8",action:"Updated",target:"SEO Content Plan",type:"task"},
+  {time:"Jun 17, 16:40",actor:"Member 1",action:"Started",target:"Payment Gateway",type:"task"},
+];
+
+let KANBAN_DATA={
+  todo:{label:"To Do",color:"#9da3be",taskIds:[4,5,12]},
+  progress:{label:"In Progress",color:"var(--sky)",taskIds:[2,3,8,10]},
+  review:{label:"In Review",color:"var(--vi)",taskIds:[11]},
+  done:{label:"Done",color:"var(--em)",taskIds:[1,6]},
+};
+
+let tFilter='all';
+let srOpen=false;
+let calDt=new Date();
+let darkMode=false;
+let confirmCallback=null;
+
+/* ═══ NAVIGATION ═══ */
+const PAGE_TITLES={dashboard:"Dashboard",tasks:"All Tasks",kanban:"Kanban Board",calendar:"Calendar",deadlines:"Deadlines",employees:"Team Members",teams:"Teams",reports:"Reports & Analytics",activity:"Activity Log",settings:"Settings"};
+
+function go(page, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);
+  if(!pg)return;
+  pg.classList.add('active');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  else {
+    const found=document.querySelector(`.nav[data-page="${page}"]`);
+    if(found) found.classList.add('active');
+  }
+  document.getElementById('tb-title').textContent=PAGE_TITLES[page]||page;
+  closeSB();
+  document.getElementById('np').classList.remove('open');
+  // render page
+  if(page==='dashboard') renderDashboard();
+  if(page==='tasks') renderTasks();
+  if(page==='employees') renderMembers();
+  if(page==='kanban') renderKanban();
+  if(page==='calendar') renderCal();
+  if(page==='activity') renderActivity();
+  if(page==='teams') renderTeams();
+  if(page==='reports') renderReports();
+  if(page==='deadlines') renderDeadlines();
+}
+
+function toggleSB(){document.getElementById('sb').classList.toggle('open');document.getElementById('mobOv').classList.toggle('open');}
+function closeSB(){if(window.innerWidth<=780){document.getElementById('sb').classList.remove('open');document.getElementById('mobOv').classList.remove('open');}}
+function toggleNP(){document.getElementById('np').classList.toggle('open');}
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){
+  document.getElementById(id).classList.remove('open');
+  // reset form errors
+  document.querySelectorAll(`#${id} .ferr`).forEach(e=>e.classList.remove('show'));
+}
+function closeOnOv(e,id){if(e.target.id===id)closeM(id);}
+
+/* ═══ TOAST ═══ */
+function toast(msg,type='em'){
+  const C={em:'var(--em)',ro:'var(--ro)',p:'var(--p)',am:'var(--am)',sk:'var(--sky)',vi:'var(--vi)'};
+  const I={em:'fa-check-circle',ro:'fa-times-circle',p:'fa-info-circle',am:'fa-exclamation-triangle',sk:'fa-bell',vi:'fa-star'};
+  const area=document.getElementById('toast-area');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.style.borderLeft=`4px solid ${C[type]||C.em}`;
+  el.innerHTML=`<i class="fas ${I[type]||I.em}" style="color:${C[type]||C.em};font-size:16px;flex-shrink:0;"></i><span>${msg}</span>`;
+  area.appendChild(el);
+  requestAnimationFrame(()=>{requestAnimationFrame(()=>{el.classList.add('show');});});
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400);},3200);
+}
+
+/* ═══ CONFIRM ═══ */
+function showConfirm(title,msg,cb){
+  document.getElementById('confirm-title').textContent=title;
+  document.getElementById('confirm-msg').textContent=msg;
+  confirmCallback=cb;
+  document.getElementById('confirmDialog').classList.add('open');
+}
+function closeConfirm(){document.getElementById('confirmDialog').classList.remove('open');confirmCallback=null;}
+document.getElementById('confirm-ok-btn').onclick=()=>{if(confirmCallback)confirmCallback();closeConfirm();};
+
+/* ═══ LOG ACTIVITY ═══ */
+function logActivity(actor,action,target,type){
+  const now=new Date();
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const time=`${months[now.getMonth()]} ${now.getDate()}, ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+  ACTIVITY_LOG.unshift({time,actor,action,target,type});
+  if(ACTIVITY_LOG.length>50)ACTIVITY_LOG.pop();
+}
+
+/* ═══ DASHBOARD ═══ */
+function renderDashboard(){
+  updateStats();
+  buildBarChart();
+  // Quick tasks (first 5 non-done)
+  const tasks=TASKS.filter(t=>t.status!=='done').slice(0,5);
+  const dt=document.getElementById('dash-tasks');
+  if(!dt)return;
+  dt.innerHTML=tasks.length?tasks.map(t=>`
+    <div class="trow" onclick="viewTask(${t.id})">
+      <div class="tchk ${t.status==='done'?'done':''}" onclick="event.stopPropagation();quickToggle(${t.id},this)">${t.status==='done'?'<i class="fas fa-check"></i>':''}</div>
+      <div style="flex:1"><div class="tnm ${t.status==='done'?'done':''}">${t.name}</div><div class="tmt">${t.team} · Due: ${formatDate(t.due)}</div></div>
+      <span class="pri ${t.pri==='high'?'ph-hi':t.pri==='med'?'ph-md':'ph-lo'}">${t.pri.charAt(0).toUpperCase()+t.pri.slice(1)}</span>
+    </div>`).join(''):'<div class="empty-state"><i class="fas fa-check-circle"></i><p>All caught up! No pending tasks.</p></div>';
+  // Activity
+  const da=document.getElementById('dash-activity');
+  if(da){
+    const dotColors={task:'d-p',member:'d-vi'};
+    da.innerHTML='<div class="tl">'+ACTIVITY_LOG.slice(0,5).map(a=>`
+      <div class="tli">
+        <div class="tldot ${dotColors[a.type]||'d-sk'}"></div>
+        <div class="tltime">${a.time}</div>
+        <div class="tltit">${a.action}: ${a.target}</div>
+        <div class="tldesc">By ${a.actor}</div>
+      </div>`).join('')+'</div>';
+  }
+}
+
+function updateStats(){
+  const total=TASKS.length;
+  const done=TASKS.filter(t=>t.status==='done').length;
+  const prog=TASKS.filter(t=>t.status==='progress').length;
+  const over=TASKS.filter(t=>t.status==='overdue').length;
+  const mem=MEMBERS.length;
+  const rate=total?Math.round(done/total*100):0;
+  // animate
+  animateVal('stat-total',total);
+  animateVal('stat-done',done);
+  animateVal('stat-prog',prog);
+  animateVal('stat-over',over);
+  animateVal('stat-mem',mem);
+  const rateEl=document.getElementById('stat-rate');
+  if(rateEl)rateEl.textContent=rate+'%';
+  // hero
+  const ac=document.getElementById('dash-active-count');
+  if(ac)ac.textContent=`${TASKS.filter(t=>t.status==='progress'||t.status==='review').length} active tasks`;
+  const oc=document.getElementById('dash-overdue-count');
+  if(oc)oc.textContent=`${over} overdue item${over!==1?'s':''}`;
+  // chips
+  const ct=document.getElementById('chip-total');if(ct)ct.textContent=total;
+  const cm=document.getElementById('chip-members');if(cm)cm.textContent=mem;
+  const cr=document.getElementById('chip-rate');if(cr)cr.textContent=rate+'%';
+  // pills
+  const pt=document.getElementById('pill-tasks');if(pt)pt.textContent=TASKS.filter(t=>t.status!=='done').length;
+  const pd=document.getElementById('pill-deadlines');if(pd)pd.textContent=over;
+  const pm=document.getElementById('pill-members');if(pm)pm.textContent=mem;
+  // donut
+  const doneP=Math.round(done/total*100||0);
+  const progP=Math.round(prog/total*100||0);
+  const pendP=Math.round(TASKS.filter(t=>t.status==='todo').length/total*100||0);
+  const overP=Math.round(over/total*100||0);
+  const dp=document.getElementById('donut-pct');if(dp)dp.textContent=doneP+'%';
+  const ld=document.getElementById('leg-done');if(ld)ld.textContent=doneP+'%';
+  const lp=document.getElementById('leg-prog');if(lp)lp.textContent=progP+'%';
+  const ln=document.getElementById('leg-pend');if(ln)ln.textContent=pendP+'%';
+  const lo=document.getElementById('leg-over');if(lo)lo.textContent=overP+'%';
+}
+
+function animateVal(id,target){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const current=parseInt(el.textContent)||0;
+  if(current===target){el.textContent=target;return;}
+  let curr=0;const step=Math.max(1,Math.ceil(target/40));
+  const t=setInterval(()=>{curr=Math.min(curr+step,target);el.textContent=curr;if(curr>=target)clearInterval(t);},20);
+}
+
+/* ═══ TASK TABLE ═══ */
+function renderTasks(f){
+  if(f!==undefined)tFilter=f;
+  const SM={todo:'b-gr',progress:'b-sk',done:'b-em',review:'b-vi',overdue:'b-ro'};
+  const PM={high:'b-ro',med:'b-am',low:'b-em'};
+  const SL={todo:'To Do',progress:'In Progress',done:'Done',review:'Review',overdue:'Overdue'};
+  let list=tFilter==='all'?[...TASKS]:TASKS.filter(t=>t.status===tFilter);
+  const lbl=document.getElementById('task-count-lbl');
+  if(lbl)lbl.textContent=list.length;
+  const body=document.getElementById('tbl-body');
+  if(!body)return;
+  body.innerHTML=list.length?list.map(t=>`
+    <tr>
+      <td><strong style="cursor:pointer;color:var(--p);" onclick="viewTask(${t.id})">${t.name}</strong></td>
+      <td><div style="display:flex;align-items:center;gap:7px;"><div class="av" style="margin:0;width:26px;height:26px;font-size:9px;">${t.member.replace('Member ','M')}</div>${t.member}</div></td>
+      <td><span class="badge b-p">${t.team}</span></td>
+      <td><span class="badge ${PM[t.pri]}">${t.pri==='med'?'Medium':t.pri.charAt(0).toUpperCase()+t.pri.slice(1)}</span></td>
+      <td><span class="badge ${SM[t.status]}">${SL[t.status]}</span></td>
+      <td style="white-space:nowrap;font-weight:700;">${formatDate(t.due)}</td>
+      <td style="min-width:100px;">
+        <div class="pbar"><div class="pfil" style="width:${t.prog}%;background:${t.prog===100?'var(--em)':t.status==='overdue'?'var(--ro)':'linear-gradient(90deg,var(--p),var(--sky))'}"></div></div>
+        <span style="font-size:10px;color:var(--tx3);font-weight:700;">${t.prog}%</span>
+      </td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-g btn-sm" style="padding:4px 9px;" onclick="viewTask(${t.id})"><i class="fas fa-eye"></i></button>
+        <button class="btn btn-g btn-sm" style="padding:4px 9px;margin-left:3px;" onclick="editTask(${t.id})"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-d btn-sm" style="padding:4px 9px;margin-left:3px;" onclick="deleteTask(${t.id})"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join(''):`<tr><td colspan="8"><div class="empty-state"><i class="fas fa-inbox"></i><p>No tasks found in this filter.</p></div></td></tr>`;
+}
+
+function filterT(f,el){
+  document.querySelectorAll('#task-chips .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderTasks(f);
+}
+
+function sortTasks(by){
+  if(!by)return;
+  const order={high:0,med:1,low:2};
+  if(by==='name')TASKS.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(by==='pri')TASKS.sort((a,b)=>(order[a.pri]||0)-(order[b.pri]||0));
+  else if(by==='due')TASKS.sort((a,b)=>new Date(a.due)-new Date(b.due));
+  else if(by==='prog')TASKS.sort((a,b)=>b.prog-a.prog);
+  renderTasks();
+  toast('Tasks sorted!','p');
+}
+
+function viewTask(id){
+  const t=TASKS.find(x=>x.id===id);
+  if(!t)return;
+  const PM={high:'b-ro',med:'b-am',low:'b-em'};
+  const SM={todo:'b-gr',progress:'b-sk',done:'b-em',review:'b-vi',overdue:'b-ro'};
+  const SL={todo:'To Do',progress:'In Progress',done:'Done',review:'Review',overdue:'Overdue'};
+  document.getElementById('view-task-content').innerHTML=`
+    <div style="margin-bottom:16px;">
+      <div style="font-family:'Fraunces',serif;font-weight:800;font-size:20px;margin-bottom:8px;">${t.name}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <span class="badge ${PM[t.pri]}">${t.pri==='med'?'Medium Priority':t.pri.charAt(0).toUpperCase()+t.pri.slice(1)+' Priority'}</span>
+        <span class="badge ${SM[t.status]}">${SL[t.status]}</span>
+        <span class="badge b-p">${t.team}</span>
+      </div>
+      <p style="font-size:13px;color:var(--tx2);line-height:1.7;margin-bottom:16px;">${t.desc||'No description provided.'}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="background:var(--sur2);border-radius:10px;padding:12px;">
+          <div style="font-size:11px;color:var(--tx3);font-weight:700;margin-bottom:4px;">ASSIGNED TO</div>
+          <div style="font-weight:700;">${t.member}</div>
+        </div>
+        <div style="background:var(--sur2);border-radius:10px;padding:12px;">
+          <div style="font-size:11px;color:var(--tx3);font-weight:700;margin-bottom:4px;">DEADLINE</div>
+          <div style="font-weight:700;">${formatDate(t.due)}</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <div style="font-size:11px;color:var(--tx3);font-weight:700;margin-bottom:6px;">PROGRESS — ${t.prog}%</div>
+        <div class="pbar"><div class="pfil" style="width:${t.prog}%;background:${t.prog===100?'var(--em)':'linear-gradient(90deg,var(--p),var(--sky))'}"></div></div>
+      </div>
+    </div>`;
+  document.getElementById('view-edit-btn').onclick=()=>{closeM('viewTaskModal');editTask(id);};
+  openM('viewTaskModal');
+}
+
+function editTask(id){
+  const t=TASKS.find(x=>x.id===id);
+  if(!t)return;
+  document.getElementById('edit-task-id').value=id;
+  document.getElementById('t-name').value=t.name;
+  document.getElementById('t-desc').value=t.desc||'';
+  document.getElementById('t-member').value=t.member;
+  document.getElementById('t-team').value=t.team;
+  document.getElementById('t-pri').value=t.pri;
+  document.getElementById('t-status').value=t.status;
+  document.getElementById('t-due').value=t.due;
+  document.getElementById('t-prog').value=t.prog;
+  document.getElementById('taskModal-title').innerHTML='<i class="fas fa-edit" style="color:var(--am)"></i>&nbsp; Edit Task';
+  document.getElementById('task-save-lbl').textContent='Save Changes';
+  openM('taskModal');
+}
+
+function saveTask(){
+  const name=document.getElementById('t-name').value.trim();
+  const due=document.getElementById('t-due').value;
+  let valid=true;
+  if(!name){document.getElementById('t-name-err').classList.add('show');valid=false;}else document.getElementById('t-name-err').classList.remove('show');
+  if(!due){document.getElementById('t-due-err').classList.add('show');valid=false;}else document.getElementById('t-due-err').classList.remove('show');
+  if(!valid)return;
+  const editId=parseInt(document.getElementById('edit-task-id').value);
+  const data={
+    name,desc:document.getElementById('t-desc').value,
+    member:document.getElementById('t-member').value,
+    team:document.getElementById('t-team').value,
+    pri:document.getElementById('t-pri').value,
+    status:document.getElementById('t-status').value,
+    due,prog:parseInt(document.getElementById('t-prog').value)||0
+  };
+  if(editId){
+    const idx=TASKS.findIndex(t=>t.id===editId);
+    if(idx>-1){TASKS[idx]={...TASKS[idx],...data};logActivity('Tanzim Akash','Updated',name,'task');toast('Task updated!','am');}
+  } else {
+    TASKS.unshift({id:nextTaskId++,...data});
+    logActivity('Tanzim Akash','Created',name,'task');
+    toast('Task created successfully!','em');
+  }
+  closeM('taskModal');
+  // reset form
+  document.getElementById('edit-task-id').value='';
+  document.getElementById('t-name').value='';
+  document.getElementById('t-desc').value='';
+  document.getElementById('t-prog').value='';
+  document.getElementById('taskModal-title').innerHTML='<i class="fas fa-plus-circle" style="color:var(--p)"></i>&nbsp; Create New Task';
+  document.getElementById('task-save-lbl').textContent='Create Task';
+  refreshAll();
+}
+
+function deleteTask(id){
+  const t=TASKS.find(x=>x.id===id);
+  if(!t)return;
+  showConfirm('Delete Task?',`"${t.name}" will be permanently deleted.`,()=>{
+    TASKS=TASKS.filter(x=>x.id!==id);
+    logActivity('Tanzim Akash','Deleted',t.name,'task');
+    toast('Task deleted','ro');
+    refreshAll();
+  });
+}
+
+function quickToggle(id,el){
+  const t=TASKS.find(x=>x.id===id);
+  if(!t)return;
+  t.status=t.status==='done'?'todo':'done';
+  t.prog=t.status==='done'?100:t.prog;
+  el.classList.toggle('done');
+  el.innerHTML=t.status==='done'?'<i class="fas fa-check"></i>':'';
+  const nm=el.closest('.trow')?.querySelector('.tnm');
+  if(nm)nm.classList.toggle('done',t.status==='done');
+  logActivity('Tanzim Akash',t.status==='done'?'Completed':'Reopened',t.name,'task');
+  toast(t.status==='done'?`"${t.name}" completed! ✓`:`"${t.name}" reopened`,'em');
+  updateStats();
+}
+
+/* ═══ MEMBERS ═══ */
+function renderMembers(teamF){
+  const list=teamF&&teamF!=='all'?MEMBERS.filter(m=>m.team===teamF):MEMBERS;
+  const grid=document.getElementById('emp-grid');
+  if(!grid)return;
+  grid.innerHTML=list.length?list.map(m=>{
+    const pct=m.tasks?Math.round(m.done/m.tasks*100):0;
+    return `<div class="ec">
+      <div class="eav" style="background:${m.g}">${m.id}</div>
+      <div class="enm">${m.label}</div>
+      <div class="erl">${m.role} · ${m.team}</div>
+      <div class="pbar" style="margin-bottom:12px;"><div class="pfil" style="width:${pct}%;background:${m.g}"></div></div>
+      <div class="ests">
+        <div><div class="esv">${m.tasks}</div><div class="esl">Tasks</div></div>
+        <div><div class="esv">${m.done}</div><div class="esl">Done</div></div>
+        <div><div class="esv">${pct}%</div><div class="esl">Rate</div></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:14px;justify-content:center;">
+        <button class="btn btn-g btn-sm" onclick="editMember('${m.id}')"><i class="fas fa-edit"></i> Edit</button>
+        <button class="btn btn-d btn-sm" onclick="deleteMember('${m.id}')"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join(''):`<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-users"></i><p>No members in this team.</p></div>`;
+}
+
+function filterE(team,el){
+  document.querySelectorAll('#emp-chips .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderMembers(team==='all'?null:team);
+}
+
+function editMember(id){
+  const m=MEMBERS.find(x=>x.id===id);
+  if(!m)return;
+  document.getElementById('edit-emp-id').value=id;
+  document.getElementById('e-label').value=m.label;
+  document.getElementById('e-role').value=m.role;
+  document.getElementById('e-team').value=m.team;
+  document.getElementById('empModal-title').innerHTML='<i class="fas fa-user-edit" style="color:var(--am)"></i>&nbsp; Edit Member';
+  document.getElementById('emp-save-lbl').textContent='Save Changes';
+  openM('empModal');
+}
+
+function saveMember(){
+  const label=document.getElementById('e-label').value.trim();
+  if(!label){document.getElementById('e-label-err').classList.add('show');return;}
+  document.getElementById('e-label-err').classList.remove('show');
+  const editId=document.getElementById('edit-emp-id').value;
+  const data={label,role:document.getElementById('e-role').value||'Member',team:document.getElementById('e-team').value};
+  if(editId){
+    const idx=MEMBERS.findIndex(m=>m.id===editId);
+    if(idx>-1){MEMBERS[idx]={...MEMBERS[idx],...data};toast(`${label} updated!`,'am');}
+  } else {
+    const newId='M'+nextMemberId++;
+    const colors=['linear-gradient(135deg,#4f46e5,#0ea5e9)','linear-gradient(135deg,#059669,#7c3aed)','linear-gradient(135deg,#d97706,#e11d48)'];
+    MEMBERS.push({id:newId,...data,tasks:0,done:0,g:colors[MEMBERS.length%3]});
+    logActivity('Tanzim Akash','Added',label,'member');
+    toast(`${label} added to ${data.team}!`,'em');
+  }
+  document.getElementById('edit-emp-id').value='';
+  document.getElementById('e-label').value='';
+  document.getElementById('e-role').value='';
+  document.getElementById('empModal-title').innerHTML='<i class="fas fa-user-plus" style="color:var(--em)"></i>&nbsp; Add New Member';
+  document.getElementById('emp-save-lbl').textContent='Add Member';
+  closeM('empModal');
+  renderMembers();
+  updateStats();
+  updateMemberSelects();
+}
+
+function deleteMember(id){
+  const m=MEMBERS.find(x=>x.id===id);
+  if(!m)return;
+  showConfirm('Remove Member?',`${m.label} will be removed from all teams.`,()=>{
+    MEMBERS=MEMBERS.filter(x=>x.id!==id);
+    logActivity('Tanzim Akash','Removed',m.label,'member');
+    toast(`${m.label} removed`,'ro');
+    renderMembers();
+    updateStats();
+  });
+}
+
+function updateMemberSelects(){
+  const sel=document.getElementById('t-member');
+  if(!sel)return;
+  sel.innerHTML=MEMBERS.map(m=>`<option value="${m.label}">${m.label}</option>`).join('');
+}
+
+/* ═══ KANBAN ═══ */
+function renderKanban(){
+  const tagBg={todo:'var(--bg2)',progress:'var(--sklt)',review:'var(--vilt)',done:'var(--emlt)'};
+  const tagTx={todo:'var(--tx3)',progress:'var(--sky)',review:'var(--vi)',done:'var(--em)'};
+  const board=document.getElementById('kanban-board');
+  if(!board)return;
+  board.innerHTML=Object.entries(KANBAN_DATA).map(([key,col])=>{
+    const tasks=col.taskIds.map(id=>TASKS.find(t=>t.id===id)).filter(Boolean);
+    return `<div class="kc" id="kcol-${key}">
+      <div class="kc-hd">
+        <div class="kc-t"><div class="kdot" style="background:${col.color}"></div>${col.label}</div>
+        <span class="kcnt">${tasks.length}</span>
+      </div>
+      <div class="kcards" id="kcards-${key}">
+        ${tasks.map(t=>`
+          <div class="kcard" draggable="true" data-id="${t.id}" data-col="${key}" ondragstart="kDragStart(event)" ondragend="kDragEnd(event)">
+            <div class="ktag" style="background:${tagBg[key]};color:${tagTx[key]}">${col.label}</div>
+            <div class="ktit">${t.name}</div>
+            <div class="kft">
+              <span><i class="fas fa-calendar-alt"></i> ${formatDate(t.due)}</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div style="width:36px;height:4px;border-radius:2px;background:var(--bg2);overflow:hidden;"><div style="height:100%;width:${t.prog}%;background:${tagTx[key]};border-radius:2px;"></div></div>
+                <div class="av" style="width:22px;height:22px;font-size:8px;margin:0;">${t.member.replace('Member ','M')}</div>
+              </div>
+            </div>
+          </div>`).join('')}
+        <button class="kadd" onclick="openM('taskModal');document.getElementById('t-team').value='${tasks[0]?.team||'Team A'}'">+ Add card</button>
+      </div>
+    </div>`;
+  }).join('');
+  // setup drop zones
+  document.querySelectorAll('.kcards').forEach(zone=>{
+    zone.addEventListener('dragover',e=>{e.preventDefault();zone.style.background='var(--plt)';});
+    zone.addEventListener('dragleave',()=>{zone.style.background='';});
+    zone.addEventListener('drop',e=>{
+      e.preventDefault();zone.style.background='';
+      const id=parseInt(e.dataTransfer.getData('taskId'));
+      const fromCol=e.dataTransfer.getData('fromCol');
+      const toCol=zone.id.replace('kcards-','');
+      if(fromCol===toCol)return;
+      // remove from old column
+      KANBAN_DATA[fromCol].taskIds=KANBAN_DATA[fromCol].taskIds.filter(x=>x!==id);
+      KANBAN_DATA[toCol].taskIds.push(id);
+      // update task status
+      const t=TASKS.find(x=>x.id===id);
+      if(t){
+        const statusMap={todo:'todo',progress:'progress',review:'review',done:'done'};
+        t.status=statusMap[toCol]||toCol;
+        if(toCol==='done')t.prog=100;
+        logActivity('Tanzim Akash','Moved',t.name,'task');
+        toast(`"${t.name}" moved to ${KANBAN_DATA[toCol].label}`,'p');
+      }
+      renderKanban();
+      updateStats();
+    });
+  });
+}
+
+function kDragStart(e){
+  e.dataTransfer.setData('taskId',e.currentTarget.dataset.id);
+  e.dataTransfer.setData('fromCol',e.currentTarget.dataset.col);
+  e.currentTarget.style.opacity='.5';
+}
+function kDragEnd(e){e.currentTarget.style.opacity='1';}
+
+/* ═══ CALENDAR ═══ */
+function renderCal(){
+  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const lbl=MN[calDt.getMonth()]+' '+calDt.getFullYear();
+  document.getElementById('cal-title').textContent=lbl;
+  const first=new Date(calDt.getFullYear(),calDt.getMonth(),1).getDay();
+  const last=new Date(calDt.getFullYear(),calDt.getMonth()+1,0).getDate();
+  const today=new Date();
+  const taskDays={};
+  TASKS.forEach(t=>{
+    const d=new Date(t.due);
+    if(d.getFullYear()===calDt.getFullYear()&&d.getMonth()===calDt.getMonth()){
+      const day=d.getDate();
+      if(!taskDays[day])taskDays[day]=[];
+      taskDays[day].push(t);
+    }
+  });
+  let h=DN.map(d=>`<div class="cdn">${d}</div>`).join('');
+  for(let i=0;i<first;i++)h+=`<div class="cd empty"></div>`;
+  for(let d=1;d<=last;d++){
+    const isToday=d===today.getDate()&&calDt.getMonth()===today.getMonth()&&calDt.getFullYear()===today.getFullYear();
+    const hasTasks=taskDays[d]&&taskDays[d].length>0;
+    h+=`<div class="cd ${isToday?'today':hasTasks?'hev':''}" onclick="showCalDay(${d},'${MN[calDt.getMonth()]}')">${d}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=h;
+  // show upcoming
+  showCalUpcoming();
+}
+
+function showCalDay(day,month){
+  const d=new Date(calDt.getFullYear(),calDt.getMonth(),day);
+  const tasks=TASKS.filter(t=>{const td=new Date(t.due);return td.getDate()===day&&td.getMonth()===calDt.getMonth()&&td.getFullYear()===calDt.getFullYear();});
+  const title=document.getElementById('cal-day-title');
+  const body=document.getElementById('cal-day-tasks');
+  if(title)title.textContent=`${month} ${day} — ${tasks.length} task${tasks.length!==1?'s':''}`;
+  if(body){
+    body.innerHTML=tasks.length?tasks.map(t=>`
+      <div class="trow" onclick="viewTask(${t.id})">
+        <div style="width:34px;height:34px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:${t.status==='overdue'?'var(--rolt)':'var(--plt)'};color:${t.status==='overdue'?'var(--ro)':'var(--p)'}">
+          <i class="fas ${t.status==='done'?'fa-check-circle':t.status==='overdue'?'fa-exclamation-circle':'fa-clock'}"></i>
+        </div>
+        <div style="flex:1"><div class="tnm">${t.name}</div><div class="tmt">${t.team} · ${t.member}</div></div>
+        <span class="pri ${t.pri==='high'?'ph-hi':t.pri==='med'?'ph-md':'ph-lo'}">${t.pri.charAt(0).toUpperCase()+t.pri.slice(1)}</span>
+      </div>`).join(''):`<div class="empty-state"><i class="fas fa-calendar"></i><p>No tasks due on this day.</p></div>`;
+  }
+}
+
+function showCalUpcoming(){
+  const body=document.getElementById('cal-day-tasks');
+  const title=document.getElementById('cal-day-title');
+  if(!body||!title)return;
+  const upcoming=TASKS.filter(t=>t.status!=='done').sort((a,b)=>new Date(a.due)-new Date(b.due)).slice(0,5);
+  title.textContent='Upcoming Deadlines';
+  body.innerHTML=upcoming.map(t=>`
+    <div class="trow" onclick="viewTask(${t.id})">
+      <div style="width:34px;height:34px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:${t.status==='overdue'?'var(--rolt)':'var(--amlt)'};color:${t.status==='overdue'?'var(--ro)':'var(--am)'};">
+        <i class="fas ${t.status==='overdue'?'fa-fire':'fa-clock'}"></i>
+      </div>
+      <div style="flex:1"><div class="tnm">${t.name}</div><div class="tmt">${t.team} · Due ${formatDate(t.due)}</div>
+        <div class="urg ${t.status==='overdue'?'u-crit':t.pri==='high'?'u-hi':'u-lo'}"></div>
+      </div>
+    </div>`).join('');
+}
+
+function calNav(d){calDt=new Date(calDt.getFullYear(),calDt.getMonth()+d,1);renderCal();}
+function calToday(){calDt=new Date();renderCal();toast('Jumped to today','p');}
+
+/* ═══ DEADLINES ═══ */
+function renderDeadlines(){
+  const overdue=TASKS.filter(t=>t.status==='overdue');
+  const upcoming=TASKS.filter(t=>t.status!=='done'&&t.status!=='overdue').sort((a,b)=>new Date(a.due)-new Date(b.due));
+  const oc=document.getElementById('overdue-count');if(oc)oc.textContent=overdue.length;
+  const uc=document.getElementById('upcoming-count');if(uc)uc.textContent=upcoming.length;
+  const ob=document.getElementById('overdue-body');
+  if(ob)ob.innerHTML=overdue.length?overdue.map(t=>`
+    <tr>
+      <td><strong style="cursor:pointer;color:var(--p)" onclick="viewTask(${t.id})">${t.name}</strong></td>
+      <td><span class="badge b-p">${t.team}</span></td>
+      <td style="color:var(--ro);font-weight:700;">${formatDate(t.due)}</td>
+      <td><span class="badge b-ro">Overdue</span></td>
+      <td style="white-space:nowrap;display:flex;gap:5px;">
+        <button class="btn btn-g btn-sm" onclick="reassignTask(${t.id})"><i class="fas fa-user-check"></i> Reassign</button>
+        <button class="btn btn-g btn-sm" onclick="extendDeadline(${t.id})"><i class="fas fa-calendar-plus"></i> Extend</button>
+        <button class="btn btn-em btn-sm" onclick="markDone(${t.id})"><i class="fas fa-check"></i> Done</button>
+      </td>
+    </tr>`).join(''):`<tr><td colspan="5"><div class="empty-state"><i class="fas fa-party-horn"></i><p>🎉 No overdue tasks!</p></div></td></tr>`;
+  const ub=document.getElementById('upcoming-body');
+  if(ub)ub.innerHTML=upcoming.length?upcoming.map(t=>{
+    const daysLeft=Math.ceil((new Date(t.due)-new Date())/(1000*60*60*24));
+    const urgClass=daysLeft<=2?'b-ro':daysLeft<=7?'b-am':'b-em';
+    const urgTxt=daysLeft<=2?'Critical':daysLeft<=7?'High':'Normal';
+    return `<tr>
+      <td><strong style="cursor:pointer;color:var(--p)" onclick="viewTask(${t.id})">${t.name}</strong></td>
+      <td>${t.team}</td>
+      <td style="font-weight:700;">${formatDate(t.due)}</td>
+      <td><span class="badge ${urgClass}">${urgTxt}</span></td>
+      <td style="min-width:100px;"><div class="pbar" style="width:90px"><div class="pfil" style="width:${t.prog}%;background:${t.prog>70?'var(--em)':t.prog>30?'var(--am)':'var(--ro)'}"></div></div></td>
+      <td><button class="btn btn-g btn-sm" onclick="editTask(${t.id})"><i class="fas fa-edit"></i> Edit</button></td>
+    </tr>`;}).join(''):`<tr><td colspan="6"><div class="empty-state"><i class="fas fa-calendar-check"></i><p>No upcoming deadlines.</p></div></td></tr>`;
+}
+
+function reassignTask(id){
+  const t=TASKS.find(x=>x.id===id);if(!t)return;
+  editTask(id);toast(`Reassign ${t.name} — edit and save`,'am');
+}
+function extendDeadline(id){
+  const t=TASKS.find(x=>x.id===id);if(!t)return;
+  const d=new Date(t.due);d.setDate(d.getDate()+7);
+  t.due=d.toISOString().split('T')[0];
+  t.status='progress';
+  logActivity('Tanzim Akash','Extended deadline for',t.name,'task');
+  toast(`Deadline extended by 7 days for "${t.name}"`,'am');
+  renderDeadlines();
+}
+function markDone(id){
+  const t=TASKS.find(x=>x.id===id);if(!t)return;
+  t.status='done';t.prog=100;
+  logActivity('Tanzim Akash','Marked done',t.name,'task');
+  toast(`"${t.name}" marked as done! ✓`,'em');
+  renderDeadlines();updateStats();
+}
+
+/* ═══ TEAMS ═══ */
+function renderTeams(){
+  const grid=document.getElementById('teams-grid');
+  if(!grid)return;
+  grid.innerHTML=TEAMS_DATA.map(t=>{
+    const ms=MEMBERS.filter(m=>m.team===t.name);
+    const teamTasks=TASKS.filter(tk=>tk.team===t.name);
+    const avHtml=ms.slice(0,4).map(m=>`<div class="av" style="margin-left:-6px;width:26px;height:26px;font-size:9px;">${m.id}</div>`).join('');
+    const fill=t.rate>80?'var(--em)':t.rate>65?'var(--sky)':'var(--am)';
+    return `<div class="card">
+      <div class="chd">
+        <span class="ctit"><i class="fas ${t.icon}" style="color:${t.color}"></i>&nbsp; ${t.name}</span>
+        <span class="badge ${t.badge}">${ms.length} members</span>
+      </div>
+      <div class="cbd">
+        <div class="pbar" style="margin-bottom:9px;"><div class="pfil" style="width:${t.rate}%;background:${fill}"></div></div>
+        <div style="font-size:11px;color:var(--tx3);margin-bottom:12px;font-weight:700;">${t.rate}% completion rate</div>
+        <div class="avg" style="margin-bottom:14px;">${avHtml}${ms.length===0?'<span style="font-size:12px;color:var(--tx3);">No members</span>':''}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+          <div style="background:var(--bg2);border-radius:8px;padding:8px;text-align:center;">
+            <div style="font-family:'Fraunces',serif;font-weight:800;font-size:18px;">${teamTasks.length}</div>
+            <div style="font-size:10px;color:var(--tx3);font-weight:700;">Total Tasks</div>
+          </div>
+          <div style="background:var(--bg2);border-radius:8px;padding:8px;text-align:center;">
+            <div style="font-family:'Fraunces',serif;font-weight:800;font-size:18px;">${teamTasks.filter(x=>x.status==='done').length}</div>
+            <div style="font-size:10px;color:var(--tx3);font-weight:700;">Completed</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-g btn-sm" style="flex:1;" onclick="go('employees',null);filterTeam('${t.name}')"><i class="fas fa-users"></i> Members</button>
+          <button class="btn btn-g btn-sm" style="flex:1;" onclick="go('tasks',null)"><i class="fas fa-tasks"></i> Tasks</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterTeam(team){
+  setTimeout(()=>{
+    const chips=document.querySelectorAll('#emp-chips .chip');
+    chips.forEach(c=>{c.classList.remove('active');if(c.textContent.trim()===team)c.classList.add('active');});
+    renderMembers(team);
+  },200);
+}
+
+function saveTeam(){
+  const name=document.getElementById('tm-name').value.trim();
+  if(!name){document.getElementById('tm-name-err').classList.add('show');return;}
+  document.getElementById('tm-name-err').classList.remove('show');
+  const icons={fa_code:'var(--p)',fa_paint_brush:'var(--vi)',fa_server:'var(--sky)',fa_bug:'var(--ro)',fa_chart_pie:'var(--em)',fa_bullhorn:'var(--am)'};
+  const icon=document.getElementById('tm-icon').value;
+  const existing=TEAMS_DATA.find(t=>t.name===name);
+  if(existing){toast('Team name already exists!','ro');return;}
+  const badgeCols=['b-p','b-sk','b-em','b-am','b-ro','b-vi'];
+  TEAMS_DATA.push({name,icon,color:'var(--sky)',badge:badgeCols[TEAMS_DATA.length%badgeCols.length],rate:0});
+  // add team chip to employees
+  const chipsContainer=document.getElementById('emp-chips');
+  if(chipsContainer){
+    const chip=document.createElement('div');
+    chip.className='chip';
+    chip.textContent=name;
+    chip.onclick=function(){filterE(name,this);};
+    chipsContainer.appendChild(chip);
+  }
+  document.getElementById('tm-name').value='';
+  closeM('teamModal');
+  logActivity('Tanzim Akash','Created team',name,'team');
+  toast(`${name} created!`,'em');
+  renderTeams();
+}
+
+/* ═══ REPORTS ═══ */
+function renderReports(){
+  const total=TASKS.length;
+  const done=TASKS.filter(t=>t.status==='done').length;
+  const rate=total?Math.round(done/total*100):0;
+  const tpm=MEMBERS.length?Math.round(total/MEMBERS.length*10)/10:0;
+  const rr=document.getElementById('rep-rate');if(rr)rr.textContent=rate+'%';
+  const rt=document.getElementById('rep-tpm');if(rt)rt.textContent=tpm;
+  const rm=document.getElementById('rep-mem');if(rm)rm.textContent=MEMBERS.length;
+  // team performance
+  const perf=document.getElementById('rep-perf');
+  if(perf){
+    perf.innerHTML=TEAMS_DATA.map(t=>{
+      const tt=TASKS.filter(x=>x.team===t.name);
+      const td=tt.filter(x=>x.status==='done').length;
+      const r=tt.length?Math.round(td/tt.length*100):0;
+      const fill=r>80?'var(--em)':r>60?'var(--sky)':'var(--am)';
+      return `<div class="prow"><div class="plbl"><span>${t.name}</span><span>${r}%</span></div><div class="pbar"><div class="pfil" style="width:${r}%;background:${fill}"></div></div></div>`;
+    }).join('');
+  }
+  // top performers
+  const top=document.getElementById('rep-top');
+  if(top){
+    const sorted=[...MEMBERS].sort((a,b)=>(b.tasks?b.done/b.tasks:0)-(a.tasks?a.done/a.tasks:0)).slice(0,5);
+    top.innerHTML=sorted.map((m,i)=>{
+      const pct=m.tasks?Math.round(m.done/m.tasks*100):0;
+      const medals=['🥇','🥈','🥉','4.','5.'];
+      const badgeCl=pct>=90?'b-em':pct>=75?'b-sk':'b-am';
+      return `<div class="trow" style="gap:12px;">
+        <div style="font-size:18px;width:24px;text-align:center;">${medals[i]}</div>
+        <div class="uav" style="width:32px;height:32px;font-size:11px;flex-shrink:0;background:${m.g};">${m.id}</div>
+        <div style="flex:1"><div class="tnm">${m.label}</div><div class="tmt">${m.team} · ${m.done} done</div></div>
+        <span class="badge ${badgeCl}">${pct}%</span>
+      </div>`;
+    }).join('');
+  }
+  // summary table
+  const rb=document.getElementById('rep-tasks-body');
+  if(rb){
+    const SM={todo:'b-gr',progress:'b-sk',done:'b-em',review:'b-vi',overdue:'b-ro'};
+    const SL={todo:'To Do',progress:'In Progress',done:'Done',review:'Review',overdue:'Overdue'};
+    rb.innerHTML=TASKS.map(t=>`
+      <tr>
+        <td><strong>${t.name}</strong></td>
+        <td><span class="badge b-p">${t.team}</span></td>
+        <td><span class="badge ${t.pri==='high'?'b-ro':t.pri==='med'?'b-am':'b-em'}">${t.pri==='med'?'Med':t.pri.charAt(0).toUpperCase()+t.pri.slice(1)}</span></td>
+        <td><span class="badge ${SM[t.status]}">${SL[t.status]}</span></td>
+        <td><div class="pbar" style="width:80px"><div class="pfil" style="width:${t.prog}%;background:${t.prog===100?'var(--em)':'var(--p)'}"></div></div></td>
+        <td style="font-weight:700;">${formatDate(t.due)}</td>
+      </tr>`).join('');
+  }
+}
+
+/* ═══ ACTIVITY LOG ═══ */
+function renderActivity(){
+  const filter=document.getElementById('act-filter')?.value||'all';
+  const list=filter==='all'?ACTIVITY_LOG:ACTIVITY_LOG.filter(a=>a.type===filter);
+  const lbl=document.getElementById('act-count-lbl');if(lbl)lbl.textContent=`${list.length} events`;
+  const TC={task:'b-sk',member:'b-vi',team:'b-am'};
+  const body=document.getElementById('act-log');
+  if(!body)return;
+  body.innerHTML=list.length?list.map(a=>`
+    <tr>
+      <td style="color:var(--tx3);font-size:11px;white-space:nowrap;font-weight:700;">${a.time}</td>
+      <td><div style="display:flex;align-items:center;gap:7px;">
+        <div class="av" style="width:24px;height:24px;font-size:8px;margin:0;flex-shrink:0;">${a.actor==='Tanzim Akash'?'TA':a.actor.replace('Member ','M')}</div>${a.actor}</div></td>
+      <td style="font-weight:700;">${a.action}</td>
+      <td><strong>${a.target}</strong></td>
+      <td><span class="badge ${TC[a.type]||'b-gr'}">${a.type}</span></td>
+    </tr>`).join(''):`<tr><td colspan="5"><div class="empty-state"><i class="fas fa-history"></i><p>No activity yet.</p></div></td></tr>`;
+}
+
+function exportActivityLog(){
+  const rows=ACTIVITY_LOG.map(a=>`"${a.time}","${a.actor}","${a.action}","${a.target}","${a.type}"`);
+  const csv='Time,Actor,Action,Target,Type\n'+rows.join('\n');
+  downloadFile('activity-log.csv',csv,'text/csv');
+  toast('Activity log exported!','em');
+}
+
+/* ═══ BAR CHART ═══ */
+function buildBarChart(){
+  const data=[{l:'Mon',c:14,a:18},{l:'Tue',c:22,a:24},{l:'Wed',c:18,a:20},{l:'Thu',c:26,a:28},{l:'Fri',c:20,a:22},{l:'Sat',c:8,a:10},{l:'Sun',c:4,a:6}];
+  const max=30;
+  const el=document.getElementById('barChart');
+  if(!el)return;
+  el.innerHTML=data.map(b=>`
+    <div class="bg">
+      <div class="bp">
+        <div class="bar" style="width:13px;background:var(--p);height:${(b.c/max)*100}%" title="Completed: ${b.c}" onclick="toast('${b.l}: ${b.c} completed','em')"></div>
+        <div class="bar" style="width:13px;background:var(--sklt);border:1.5px solid var(--sky);height:${(b.a/max)*100}%" title="Assigned: ${b.a}" onclick="toast('${b.l}: ${b.a} assigned','sk')"></div>
+      </div>
+      <div class="blbl">${b.l}</div>
+    </div>`).join('');
+}
+
+/* ═══ NOTIFICATIONS ═══ */
+function readNotif(el,title){
+  el.classList.remove('unread');
+  updateNotifBadge();
+  toast(`"${title}" notification read`,'p');
+}
+function markAllRead(){
+  document.querySelectorAll('.ni.unread').forEach(n=>n.classList.remove('unread'));
+  updateNotifBadge();
+  toast('All notifications marked as read','em');
+}
+function updateNotifBadge(){
+  const unread=document.querySelectorAll('.ni.unread').length;
+  const badge=document.getElementById('notif-count');
+  if(badge)badge.textContent=unread>0?`${unread} New`:'All read';
+  const dot=document.querySelector('.tbtn .redot');
+  if(dot)dot.style.display=unread>0?'block':'none';
+}
+
+/* ═══ SEARCH ═══ */
+function doSearch(q){
+  if(!q.trim()||!srOpen){document.getElementById('sr-drop').classList.remove('open');return;}
+  const res=[
+    ...TASKS.filter(t=>t.name.toLowerCase().includes(q.toLowerCase())).map(t=>({icon:'fa-tasks',label:t.name,sub:t.team,col:'var(--p)',action:()=>viewTask(t.id)})),
+    ...MEMBERS.filter(m=>m.label.toLowerCase().includes(q.toLowerCase())).map(m=>({icon:'fa-user',label:m.label,sub:m.team,col:'var(--vi)',action:()=>{go('employees',null);}})),
+    ...TEAMS_DATA.filter(t=>t.name.toLowerCase().includes(q.toLowerCase())).map(t=>({icon:'fa-sitemap',label:t.name,sub:'Team',col:'var(--sky)',action:()=>go('teams',null)})),
+  ].slice(0,7);
+  const drop=document.getElementById('sr-drop');
+  if(!res.length){drop.classList.remove('open');return;}
+  drop.innerHTML=res.map((r,i)=>`<div class="sr-item" data-idx="${i}">
+    <div class="sr-ico" style="background:${r.col}18;color:${r.col}"><i class="fas ${r.icon}"></i></div>
+    <div><div style="font-weight:700;font-size:13px;">${r.label}</div><div style="font-size:11px;color:var(--tx3);font-weight:600;">${r.sub}</div></div>
+  </div>`).join('');
+  drop.querySelectorAll('.sr-item').forEach((el,i)=>{el.onclick=()=>{res[i].action();document.getElementById('sr-drop').classList.remove('open');document.getElementById('srch-inp').value='';};});
+  drop.classList.add('open');
+}
+
+/* ═══ SETTINGS ═══ */
+function saveProfile(){
+  const name=document.getElementById('s-name').value.trim();
+  const email=document.getElementById('s-email').value.trim();
+  if(!name){toast('Name cannot be empty','ro');return;}
+  if(!email.includes('@')){toast('Enter a valid email','ro');return;}
+  document.getElementById('profile-name-display').textContent=name;
+  document.querySelector('.uname').textContent=name;
+  logActivity(name,'Updated','profile','member');
+  toast('Profile saved successfully!','em');
+}
+
+function changePassword(){
+  const cur=document.getElementById('s-cur-pw').value;
+  const nw=document.getElementById('s-new-pw').value;
+  const conf=document.getElementById('s-conf-pw').value;
+  if(!cur){toast('Enter current password','ro');return;}
+  if(nw.length<8){toast('New password must be at least 8 characters','ro');return;}
+  if(nw!==conf){toast('Passwords do not match!','ro');return;}
+  document.getElementById('s-cur-pw').value='';
+  document.getElementById('s-new-pw').value='';
+  document.getElementById('s-conf-pw').value='';
+  toast('Password updated successfully!','em');
+}
+
+function toggle2FA(el){toast(el.checked?'2FA enabled — check your email for setup link':'2FA disabled',el.checked?'em':'am');}
+function toggleCompact(el){document.body.style.fontSize=el.checked?'12px':'';toast(el.checked?'Compact view on':'Compact view off','p');}
+function toggleDark(el){
+  darkMode=el.checked;
+  if(darkMode){
+    document.documentElement.style.setProperty('--bg','#0f1117');
+    document.documentElement.style.setProperty('--bg2','#1a1d2e');
+    document.documentElement.style.setProperty('--sur','#1e2235');
+    document.documentElement.style.setProperty('--sur2','#252840');
+    document.documentElement.style.setProperty('--bdr','#2d3154');
+    document.documentElement.style.setProperty('--tx','#e8eeff');
+    document.documentElement.style.setProperty('--tx2','#8fa3cc');
+    document.documentElement.style.setProperty('--tx3','#4a5580');
+    toast('Dark mode enabled 🌙','vi');
+  } else {
+    document.documentElement.style.setProperty('--bg','#f3f4f9');
+    document.documentElement.style.setProperty('--bg2','#eaecf5');
+    document.documentElement.style.setProperty('--sur','#fff');
+    document.documentElement.style.setProperty('--sur2','#f8f9fe');
+    document.documentElement.style.setProperty('--bdr','#e2e5f2');
+    document.documentElement.style.setProperty('--tx','#1a1d2e');
+    document.documentElement.style.setProperty('--tx2','#52576f');
+    document.documentElement.style.setProperty('--tx3','#9da3be');
+    toast('Light mode enabled ☀️','am');
+  }
+}
+
+function exportAllData(){
+  const data=JSON.stringify({tasks:TASKS,members:MEMBERS,teams:TEAMS_DATA,activity:ACTIVITY_LOG},null,2);
+  downloadFile('taskflow-data.json',data,'application/json');
+  toast('All data exported as JSON!','em');
+}
+
+function confirmSignOut(){
+  showConfirm('Sign Out?','You will be returned to the login screen. Any unsaved changes will be lost.',()=>{
+    toast('Signed out successfully. Redirecting…','ro');
+    setTimeout(()=>{document.body.innerHTML='<div style="display:flex;height:100vh;align-items:center;justify-content:center;background:var(--bg);flex-direction:column;gap:16px;font-family:Plus Jakarta Sans,sans-serif;"><div style="font-family:Fraunces,serif;font-size:32px;font-weight:800;color:#4f46e5;">TaskFlow</div><p style="color:#52576f;">You have been signed out.</p><button onclick="location.reload()" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;border:none;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;">Sign Back In</button></div>';},1500);
+  });
+}
+
+/* ═══ EXPORT ═══ */
+function exportCSV(){
+  const headers='ID,Task Name,Member,Team,Priority,Status,Deadline,Progress\n';
+  const rows=TASKS.map(t=>`${t.id},"${t.name}","${t.member}","${t.team}","${t.pri}","${t.status}","${t.due}","${t.prog}%"`).join('\n');
+  downloadFile('tasks-export.csv',headers+rows,'text/csv');
+  toast('Tasks exported as CSV!','em');
+}
+
+function printReport(){
+  window.print();
+  toast('Print dialog opened','p');
+}
+
+function downloadFile(filename,content,type){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ═══ HELPERS ═══ */
+function formatDate(dateStr){
+  if(!dateStr)return 'No date';
+  const d=new Date(dateStr);
+  if(isNaN(d))return dateStr;
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+}
+
+function refreshAll(){
+  updateStats();
+  const active=document.querySelector('.page.active');
+  if(active){
+    const pid=active.id.replace('page-','');
+    if(pid==='tasks')renderTasks();
+    if(pid==='kanban')renderKanban();
+    if(pid==='deadlines')renderDeadlines();
+    if(pid==='reports')renderReports();
+    if(pid==='dashboard')renderDashboard();
+    if(pid==='calendar')renderCal();
+  }
+}
+
+/* ═══ KEYBOARD ═══ */
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('srch-inp').focus();}
+  if((e.ctrlKey||e.metaKey)&&e.key==='n'){e.preventDefault();openM('taskModal');}
+  if(e.key==='Escape'){
+    closeM('taskModal');closeM('empModal');closeM('viewTaskModal');closeM('teamModal');
+    document.getElementById('np').classList.remove('open');
+    document.getElementById('sr-drop').classList.remove('open');
+  }
+});
+
+/* ═══ INIT ═══ */
+buildBarChart();
+renderDashboard();
+renderTasks();
+renderMembers();
+renderKanban();
+renderCal();
+renderActivity();
+renderTeams();
+renderReports();
+renderDeadlines();
+updateNotifBadge();
+</script>
+</body>
+</html>
